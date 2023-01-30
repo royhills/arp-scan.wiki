@@ -174,3 +174,109 @@ Ending arp-scan 1.5.2: 8 hosts scanned in 0.885 seconds (9.04 hosts/sec).  5 res
 </pre>
 
 # Using an interface without an IP address
+You can still use arp-scan even if the interface does not have an IP address.  If you use `arp-scan` in this way, it will use the IP address of `0.0.0.0` for the `ar$sha` field in the ARP packet unless you specify the IP address to use with the `-arpsha` option.
+
+Some operating systems will only respond to ARP requests if the IP address specified in the `ar$sha` field is "plausible".  The exact rules vary between operating systems, but the most common is that the address in `ar$sha` must be within the IP network of the interface that the ARP request is received on.  This is explored further in the fingerprinting section.
+
+# Memory Usage
+
+The list of target hosts is stored in memory.  Each host in this list uses 28 bytes of memory, so scanning a Class-B network  (65,536  hosts) requires  about  1.75MB  of memory for the list, and scanning a Class-A (16,777,216 hosts) requires about 448MB.
+
+Each host entry is described by the following C structure:
+<pre>
+typedef struct {
+   unsigned timeout;            /* Timeout for this host in us */
+   struct in_addr addr;         /* Host IP address */
+   struct timeval last_send_time; /* Time when last packet sent to this addr */
+   unsigned short num_sent;     /* Number of packets sent */
+   unsigned short num_recv;     /* Number of packets received */
+   unsigned char live;          /* Set when awaiting response */
+} host_entry;
+</pre>
+
+# Timing and bandwidth usage
+
+One ARP packet is sent for each for each target host, with  the  target protocol address (the `ar$tpa` field) set to the IP address of this host. If a host does not respond, then the ARP packet will be re-sent once more.   The  maximum  number of retries can be changed with the `--retry` option.  Reducing the number of retries will reduce the  scanning  time at the possible risk of missing some results due to packet loss.
+
+You  can  specify the bandwidth that arp-scan will use for the outgoing ARP packets with the `--bandwidth` option.  By default, it uses  a  bandwidth  of  256000 bits per second. Increasing the bandwidth will reduce the scanning time, but setting the bandwidth too high may result in  an ARP storm which can disrupt network operation. Another way to  specify the outgoing ARP packet rate is with the `--interval` option, which is an alternative way to modify the same underlying parameter.
+
+The time in seconds to perform a single-pass scan (i.e. with `--retry=1`)  is given by:
+
+`time = n*i + t + o`
+
+Where  `n`  is  the  number  of hosts in the list, `i` is the time interval between packets (specified with `--interval`, or calculated from  `--bandwidth`),  `t` is the timeout value (specified with `--timeout`) and `o` is the overhead time taken to load the targets into  the  list  and  read  the MAC/Vendor  mapping files.  For small lists of hosts, the timeout value will dominate, but for large lists the  packet  interval  is  the  most important value.
+
+With  65,536 hosts, the default bandwidth of 256,000 bits/second (which results in a packet interval of 2ms), the default timeout of 100ms, and a  single  pass (`--retry=1`), and assuming an overhead of 1 second, the scan would take 65536*0.002 + 0.1 + 1 = 132.172  seconds,  or  about  2 minutes 12 seconds.
+
+# Using arp-scan for system fingerprinting
+
+In addition to system discovery, you can also use ''arp-scan'' to perform various types of system fingerprinting as detailed below.  This is particually useful on Firewalls and systems employing IP ingress filtering that do not have any accessible IP network services.
+
+# MAC Vendor Decoding
+
+Unless the `--quiet` option is specified, `arp-scan` decodes the vendor details from the MAC address and displays these details in the third column, after the MAC address.  Below is an example using a Cisco router where the vendor details are `Cisco Systems, Inc.`
+<pre>
+192.168.1.251   00:04:27:6a:5d:a1       Cisco Systems, Inc.
+</pre>
+arp-scan uses data from two files to decode the vendor details:
+
+* `ieee-oui.txt` - This the IEEE registry list, which is obtained from the IEEE website and can be updated with the `get-oui` script that is included with arp-scan. It contains the data from the MA-L, MA-M, MA-S and IAB registries.
+* `mac-vendor.txt` - This is a list of other MAC address / vendor mappings.  This list is manually maintained, and is much smaller than the OUI listing.
+
+When arp-scan starts up it reads the contents of all files into a hash table, and it matches the MAC addresses of any ARP replies that it receives against this hash table to decode the vendor string.
+
+The vendor details can often help to identify the device type.  In the example above, the vendor string `Cisco Systems, Inc.` suggests that the device is a Cisco.
+
+The vendor details depend on the manufacturer of the network interface, which may well be different from the manufacturer of the entire system, e.g. a 3COM Ethernet card in an HP server.
+
+# Differences in responses to non-standard ARP packets
+
+Different IP stack implementations respond differently to non-standard ARP packets.  `arp-scan` includes the `arp-fingerprint` tool that uses these differences to fingerprint the implementation. `arp-fingerprint` is a Perl script, which uses `arp-scan` to send and receive the ARP packets. The table below shows the tests that `arp-fingerprint` performs:
+
+| **No.** | **Description** | **arp-scan option** | **Notes** |
+|---|---|---|---|
+| 1 | source protocol address = localhost | --arpspa=127.0.0.1 | IP address 127.0.0.1 should never appear as a source address on the LAN |
+| 2 | source protocol address = zero | --arpspa=0.0.0.0 |  |
+| 3 | source protocol address = broadcast | --arpspa=255.255.255.255 |  |
+| 4 | source protocol address = non-local | --arpspa=1.0.0.1 | IP network 1.0.0.0/8 is reserved by IANA, so should never belong on the target's local LAN |
+| 5 | Invalid Opcode | --arpop=255 | Opcode 255 is not defined |
+| 6 | Hardware Type = IEEE_802.2 | --arphrd=6 | Most systems respond to this as well as the default hardware type 1 |
+| 7 | Invalid hardware type | --arphrd=255 |  |
+| 8 | Invalid protocol type | --arppro=0xffff |  |
+| 9 | Protocol type = IPX | --arppro=0x8137 |  |
+| 10 | Invalid protocol address length | --arppln=6 | The protocol address length is normally four bytes |
+| 11 | Invalid hardware address length | --arphln=8 | The hardware address length is normally six bytes |
+
+Each of these tests results in a yes/no answer depending on whether the target host responded or not.  `arp-fingerprint` constructs a string of binary digits from the responses to the tests, with a response being encoded as "1" and no response being "0", and uses the resultant binary string to match against a list of known fingerprints.
+
+Below are some examples of `arp-fingerprint` being used against some different targets.  `arp-fingerprint` displays the IP address, the binary fingerprint string, and a list of known systems that match this fingerprint:
+
+<pre>
+$ arp-fingerprint -o "--interface=eth0 --numeric" 192.168.1.1
+192.168.1.1     01000100000     Linux 2.2, 2.4, 2.6
+</pre>
+
+<pre>
+$ arp-fingerprint -o "--interface=eth0 --numeric" 192.168.1.204
+192.168.1.204   11110100000     FreeBSD 5.3, Win98, WinME, NT4, 2000, XP, 2003
+</pre>
+
+<pre>
+$ arp-fingerprint -o "--interface=eth0 --numeric" 192.168.1.251
+192.168.1.251   00000100000     Cisco IOS 11.2, 11.3, 12.0, 12.1, 12.2, 12.3, 12.4
+</pre>
+
+<pre>
+$ arp-fingerprint -o "--interface=eth0 --numeric" 192.168.1.155
+192.168.1.155   01000111111     ScreenOS 5.0, 5.1, 5.3, 5.4
+</pre>
+
+In each of the examples above we use arp-fingerprint's `-o` option to pass the `--interface=eth0 --numeric` option string to arp-scan.  The `-o` option can be used to pass any options to arp-scan, with the two most common ones being `--interface` to specify the network interface and `--numeric` to avoid DNS lookups.
+
+Many of the fingerprint strings are shared by  several  operating  systems,  so  there is not always a one-to-one mapping between fingerprint strings and operating systems. Also the fact that  a  system's  fingerprint matches a certain operating system (or list of operating systems) does not necessarily mean that the system being fingerprinted  is  that operating system, although it is quite likely. This is because the list of operating systems is not exhaustive; it is just what I have  discovered  to date, and there are bound to be operating systems that are not listed.
+
+Sometimes, an operating system can give different fingerprints  depending on the configuration.  An example is Linux, which will respond to a non-local source IP address if that IP is routed through the  interface being tested.  This is both good and bad: on one hand it makes the fingerprinting task more complex; but on the  other,  it  can  allow  some aspects of the system configuration to be determined.
+
+Sometimes the fact that two different operating systems share a common ARP fingerprint string points to a re-use of networking code. One example of this is Windows NT and FreeBSD.
+
+If you find a system that `arp-fingerprint` reports as `UNKNOWN`,  and  you know what operating system it is running, please report it as an issue on github  so I  can  include it in future versions. Please include the exact version of the operating system if  you  know  it,  as  fingerprints  sometimes change between versions.
