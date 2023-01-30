@@ -400,6 +400,21 @@ In the example above, the systems are:
 I have not performed much investigation on ARP frame padding, and I suspect that there are more oddities waiting to be discovered.
 
 # 802.2 LLC/SNAP Framing
+
 By default, arp-scan sends ARP requests using Ethernet-II Ethernet framing, which is the standard Ethernet framing for TCP/IP.  If the `--llc` `(-L)` option is specified, then arp-scan will send ARP requests using IEEE 802.2 LLC/SNAP Framing instead, as defined in RFC 1042 "Standard for the transmission of IP datagrams over IEEE 802 networks".
 
-[[Image:Ethernet-snap-frame.png|thumb|left|1000px|ARP Packet with 802.2 LLC/SNAP Framing]]
+![Ethernet-snap-frame](https://user-images.githubusercontent.com/5235590/215565445-e275e3ad-3dbb-4f26-afd1-5671fd164d0f.png)
+
+Irrespective of whether the `--llc` option is specified, arp-scan will always receive ARP responses in either Ethernet-II or 802.2 format, and will display `(802.2 LLC/SNAP)` to indicate an 802.2 format ARP response.
+
+The 802.2 LLC/SNAP framing detailed in RFC 1042 is applicable to three underlying physical networks: 802.3 (Ethernet), 802.4 (Token Bus) and 802.5 (Token Ring).  However the current version of arp-scan only supports Ethernet.
+
+The 802.2 LLC framing is obsolete, and is almost never seen on a real world network.  But some network stacks still support it, especially routers, which need to be able to communicate with a diverse range of equipment, and operating systems with a history of use on networks using 802.2 LLC.
+
+The following operating systems have been found to support ARP requests with 802.2 LLC/SNAP framing:
+
+* Cisco IOS on routers and Catalyst switches (tested IOS 12.1 and 12.2).
+
+* All versions of Windows (tested 95, NT4, 2000, XP, 2003, Vista).
+
+Here is an example from Windows Vista SP1.  Although Windows systems support ARP requests with SNAP framing, they respond with standard Ethernet-II framing.
