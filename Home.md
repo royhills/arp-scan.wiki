@@ -418,3 +418,479 @@ The following operating systems have been found to support ARP requests with 802
 * All versions of Windows (tested 95, NT4, 2000, XP, 2003, Vista).
 
 Here is an example from Windows Vista SP1.  Although Windows systems support ARP requests with SNAP framing, they respond with standard Ethernet-II framing.
+
+<pre>
+$ arp-scan --llc 192.168.1.50
+Interface: eth0, datalink type: EN10MB (Ethernet)
+Starting arp-scan 1.7 with 1 hosts (http://www.nta-monitor.com/tools/arp-scan/)
+192.168.1.50    00:1d:09:94:3e:5f       Dell Inc
+</pre>
+
+Here is an example from a Cisco router running IOS 12.2.  Cisco IOS will respond to an ARP request in SNAP format with an ARP reply in SNAP format.
+<pre>
+$ arp-scan --llc 192.168.124.251
+Interface: eth0, datalink type: EN10MB (Ethernet)
+Starting arp-scan 1.7.1 with 1 hosts (http://www.nta-monitor.com/tools/arp-scan/)
+192.168.124.251 00:04:27:6a:5d:a1       Cisco Systems, Inc. (802.2 LLC/SNAP)
+</pre>
+
+# Other Techniques
+## Identifying secondary IP addresses
+
+If two or more IP addresses respond with the same MAC address then, assuming it's not proxy ARP or an interface on a different network segment, this indicates that the IP addresses are on the same network interface.
+
+Here is an example from a Linux system:
+<pre>
+$ arp-scan --interface=eth0 192.168.1.68 192.168.1.69
+Interface: eth0, datalink type: EN10MB (Ethernet)
+Starting arp-scan 1.5.2 with 2 hosts (http://www.nta-monitor.com/tools/arp-scan/)
+192.168.1.68    00:0b:db:1c:59:e7       Dell ESG PCBA Test
+192.168.1.69    00:0b:db:1c:59:e7       Dell ESG PCBA Test
+</pre>
+And here is the interface configuration from the system that produced this output:
+<pre>
+eth0      Link encap:Ethernet  HWaddr 00:0B:DB:1C:59:E7
+          inet addr:192.168.1.68  Bcast:192.168.1.255  Mask:255.255.255.0
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:14874 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:4822 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000
+          RX bytes:1274872 (1.2 MiB)  TX bytes:361344 (352.8 KiB)
+          Interrupt:7
+
+eth0:1    Link encap:Ethernet  HWaddr 00:0B:DB:1C:59:E7
+          inet addr:192.168.1.69  Bcast:192.168.1.255  Mask:255.255.255.0
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          Interrupt:7
+</pre>
+
+## Identifying interfaces on the same system
+Systems with multiple interfaces often (but not always) have MAC addresses that are very close together.  This is because the interface cards in a batch typically have sequential addresses.  When a system is built, the interface cards are typically all sourced from the same batch.  Also, multi-port network cards invariably have sequential MAC addresses for the individual ports.
+
+Here is an example taken from the arp-scan output from six different scans on different Ethernet network segments:
+
+<pre>
+192.168.4.94   00:a0:8e:33:81:f0       Nokia Internet Communications
+10.5.40.2      00:a0:8e:33:81:f1       Nokia Internet Communications
+192.168.4.30   00:a0:8e:33:81:f8       Nokia Internet Communications
+192.168.5.30   00:a0:8e:33:81:fc       Nokia Internet Communications
+192.168.5.45   00:a0:8e:33:81:fd       Nokia Internet Communications
+192.168.5.145  00:a0:8e:33:81:ff       Nokia Internet Communications
+</pre>
+
+We can see that all six of the MAC addresses are very close together.  They all belong to a single Nokia firewall, which connects the six networks.
+
+## Identifying Proxy ARP
+
+Many routers will issue [proxy arp](http://en.wikipedia.org/wiki/Proxy_arp) replies for addresses that belong on a different interface. Cisco routers do this by default.
+
+Here is an example of proxy ARP responses from a Cisco router.  In this example, the network 172.18.0.0/28 is on a different Ethernet interface from the testing system.
+<pre>
+$ arp-scan --interface=eth0 172.18.0.0/28
+Interface: eth0, datalink type: EN10MB (Ethernet)
+Starting arp-scan 1.5.2 with 16 hosts (http://www.nta-monitor.com/tools/arp-scan/)
+172.18.0.0      00:04:27:6a:5d:a1       Cisco Systems, Inc.
+172.18.0.1      00:04:27:6a:5d:a1       Cisco Systems, Inc.
+172.18.0.2      00:04:27:6a:5d:a1       Cisco Systems, Inc.
+172.18.0.3      00:04:27:6a:5d:a1       Cisco Systems, Inc.
+172.18.0.4      00:04:27:6a:5d:a1       Cisco Systems, Inc.
+172.18.0.5      00:04:27:6a:5d:a1       Cisco Systems, Inc.
+172.18.0.6      00:04:27:6a:5d:a1       Cisco Systems, Inc.
+172.18.0.7      00:04:27:6a:5d:a1       Cisco Systems, Inc.
+172.18.0.8      00:04:27:6a:5d:a1       Cisco Systems, Inc.
+172.18.0.9      00:04:27:6a:5d:a1       Cisco Systems, Inc.
+172.18.0.10     00:04:27:6a:5d:a1       Cisco Systems, Inc.
+172.18.0.11     00:04:27:6a:5d:a1       Cisco Systems, Inc.
+172.18.0.12     00:04:27:6a:5d:a1       Cisco Systems, Inc.
+172.18.0.13     00:04:27:6a:5d:a1       Cisco Systems, Inc.
+172.18.0.14     00:04:27:6a:5d:a1       Cisco Systems, Inc.
+172.18.0.15     00:04:27:6a:5d:a1       Cisco Systems, Inc.
+
+18 packets received by filter, 0 packets dropped by kernel
+Ending arp-scan 1.5.2: 16 hosts scanned in 0.655 seconds (24.43 hosts/sec).  16 responded
+</pre>
+
+It's normally fairly easy to spot proxy ARP replies because:
+
+* You get responses for all addresses in the IP network
+* All responses use the same Ethernet MAC address
+* The MAC address belongs to a router device
+
+Because proxy ARP is enabled by default on some routers, you can use `arp-scan` to determine the IP networks behind these routers.  This can be a useful network mapping technique, especially when the router blocks ping and traceroute traffic.
+
+## Load balancing protocol MAC Addresses
+
+Load balancing and failover protocols including [VRRP](http://en.wikipedia.org/wiki/VRRP) (Virtual Router Redundancy Protocol), [HSRP](http://en.wikipedia.org/wiki/Hot_Standby_Routing_Protocol) (Hot Standby Routing Protocol) and [WLBS](http://en.wikipedia.org/wiki/Network_Load_Balancing_Services WLBS) (Windows NT Load Balancing Service) encode additional data within the MAC address.  There are probably other protocols that do the same thing.
+
+Here are the entries for these protocols from `mac-vendor.txt`:
+<pre>
+# From RFC 2338: 00-00-5E-00-01-{VRID}
+00005E0001      VRRP (last octet is VRID)
+
+# Microsoft WLBS (Windows NT Load Balancing Service)
+# http://www.microsoft.com/technet/prodtechnol/acs/reskit/acrkappb.mspx
+02BF    Microsoft WLBS (last four octets are IP address)
+
+# Cisco HSRP (Hot Standby Routing Protocol)
+# 00-00-0c-07-ac-XX
+00000C07AC      HSRP (last octet is group number)
+</pre>
+
+When `arp-scan` displays MAC addresses associated with these protocols, you can determine additional information from the MAC address.  For VRRP you can determine the VRID (Virtual Router IDentifier) from the last octet, and for WLBS you can determine the IP address from the last four octets.
+
+Here are some examples of arp-scan output for VRRP IP addresses:
+
+<pre>
+192.168.6.20   00:00:5e:00:01:65       VRRP (last octet is VRID)
+192.168.6.227  00:00:5e:00:01:72       VRRP (last octet is VRID)
+192.168.6.228  00:00:5e:00:01:40       VRRP (last octet is VRID)
+</pre>
+
+In this example, the first IP address belongs to VRID 101 (0x65), the second to VRID 114 (0x72) and the last to VRID 64 (0x40).
+
+If anyone is aware of any other protocols that store additional information in the MAC address, please let me know so that I can include them in `mac-vendor.txt`.
+
+## Linux IP Routing
+
+Linux, like many other operating systems, will only respond to an ARP request if the IP address in `ar$spa` is within the IP network of the interface that the ARP is received on.
+
+However, Linux also replies if the IP address in `ar$spa` is routed through the interface that the ARP request is received on.  This allows you to determine the IP networks that are routed via a given interface on Linux, and any other operating systems that behave in the same way.
+
+## 802.11 wireless networks
+`arp-scan` works on 802.11 wireless (wifi) networks in exactly the same way as it does on conventional Ethernet networks, because wireless networks use the same Ethernet data-link protocol as normal Ethernet.
+
+The main differences when running `arp-scan` on wireless networks are:
+
+* You need to associate with the network before you can start scanning.
+* Wireless networks use MAC address filtering much more than wired networks do, so you might find that your MAC address is blocked.  `arp-scan` lets you change the source MAC address in the Ethernet header with the `--srcaddr` option, and this is sometimes useful in these situations.
+* Hosts on wireless networks are more transient than those on wired networks, so it's often worth scanning a few times with a time gap between scans.
+
+Below is an example of `arp-scan` being used on an 802.11g wireless network.  In this example we are scanning from a Linux laptop with a Proxim 802.11g card that is associated with a Linksys WRT54G access point.
+
+<pre>
+$ iwconfig ath0
+ath0      IEEE 802.11g  ESSID:"what ever i want"  Nickname:""
+          Mode:Managed  Frequency:2.437 GHz  Access Point: 00:12:17:C7:E0:E2
+          Bit Rate:48 Mb/s   Tx-Power:31 dBm   Sensitivity=0/3
+          Retry:off   RTS thr:off   Fragment thr:off
+          Power Management:off
+          Link Quality=61/94  Signal level=-37 dBm  Noise level=-98 dBm
+          Rx invalid nwid:370  Rx invalid crypt:0  Rx invalid frag:0
+          Tx excessive retries:0  Invalid misc:0   Missed beacon:0
+
+$ ifconfig ath0
+ath0      Link encap:Ethernet  HWaddr 00:20:A6:51:5E:51
+          inet addr:192.168.1.101  Bcast:192.168.1.255  Mask:255.255.255.0
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:9326 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:10425 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0
+          RX bytes:3385479 (3.2 MiB)  TX bytes:876041 (855.5 KiB)
+
+$ arp-scan --interface=ath0 --localnet
+Interface: ath0, datalink type: EN10MB (Ethernet)
+Starting arp-scan 1.5.2 with 256 hosts (http://www.nta-monitor.com/tools/arp-scan/)
+192.168.1.1     00:12:17:c7:e0:e0       Cisco-Linksys, LLC
+192.168.1.102   00:13:02:34:26:c7       Intel Corporate
+</pre>
+
+We can see that there are two hosts on the wireless network: the access point at IP address 192.168.1.1, and another laptop at 192.168.1.102.
+
+Note that the discovered MAC address for the access point is not the same as the access point MAC address reported by iwconfig, although they are so close that they obviously belong to the same device.  I suspect that the wireless ethernet interface on this AP does not actually have an IP address, but is bridged to the LAN interface which does.
+
+## Determining the interface netmask
+Some systems only answer ARP requests where the address in `ar$spa` is within the IP network of the interface that the request is received on.  You can use this behaviour to determine the interface netmask on these systems as follows:
+* First discover the system's IP address - this gives you an address that is within the system's interface network;
+* Next use a [binary search](http://en.wikipedia.org/wiki/Binary_search) to locate the lowest address in the interface network. For this search, use zero as the lower bound, and the interface IP as the upper bound;
+* Finally use the binary search algorithm to locate the highest address, using the interface IP as the lower bound and 255.255.255.255 (0xFFFFFFFF or 4,294,967,295) as the upper bound.
+An alternative method is to test network address bounds based on likely netmasks rather than using the general binary search technique.
+
+Below is an example using a Cisco router as the target.  In this example, the configuration of the router's Ethernet interface is:
+
+<pre>
+interface Ethernet0
+ ip address 192.168.1.254 255.255.255.240
+</pre>
+
+The arp-scan runs below show that the router will only respond when the address in the `ar$spa` field is within the connected IP network of the interface, including the network and broadcast addresses.  In this example the IP network is 192.168.1.240/28, so the IP addresses within the network are 192.168.1.240 - 192.168.1.255 inclusive.
+
+<pre>
+$ arp-scan --interface=eth0 --arpspa=192.168.1.239 192.168.1.254
+Interface: eth0, datalink type: EN10MB (Ethernet)
+Starting arp-scan 1.5.2 with 1 hosts (http://www.nta-monitor.com/tools/arp-scan/)
+
+2 packets received by filter, 0 packets dropped by kernel
+Ending arp-scan 1.5.2: 1 hosts scanned in 0.865 seconds (1.16 hosts/sec).  0 responded
+</pre>
+
+<pre>
+$ arp-scan --interface=eth0 --arpspa=192.168.1.240 192.168.1.254
+Interface: eth0, datalink type: EN10MB (Ethernet)
+Starting arp-scan 1.5.2 with 1 hosts (http://www.nta-monitor.com/tools/arp-scan/)
+192.168.1.254   00:60:5c:f4:c6:f4       CISCO SYSTEMS, INC.
+
+3 packets received by filter, 0 packets dropped by kernel
+Ending arp-scan 1.5.2: 1 hosts scanned in 0.618 seconds (1.62 hosts/sec).  1 responded
+</pre>
+
+<pre>
+$ arp-scan --interface=eth0 --arpspa=192.168.1.255 192.168.1.254
+Interface: eth0, datalink type: EN10MB (Ethernet)
+Starting arp-scan 1.5.2 with 1 hosts (http://www.nta-monitor.com/tools/arp-scan/)
+192.168.1.254   00:60:5c:f4:c6:f4       CISCO SYSTEMS, INC.
+
+3 packets received by filter, 0 packets dropped by kernel
+Ending arp-scan 1.5.2: 1 hosts scanned in 0.608 seconds (1.64 hosts/sec).  1 responded
+</pre>
+
+<pre>
+$ arp-scan --interface=eth0 --arpspa=192.168.2.0 192.168.1.254
+Interface: eth0, datalink type: EN10MB (Ethernet)
+Starting arp-scan 1.5.2 with 1 hosts (http://www.nta-monitor.com/tools/arp-scan/)
+
+2 packets received by filter, 0 packets dropped by kernel
+Ending arp-scan 1.5.2: 1 hosts scanned in 0.863 seconds (1.16 hosts/sec).  0 responded
+</pre>
+
+## Discovering other interface addresses
+
+Some systems will respond to ARP requests for any interface, not only the interface that the request was received on.  For these systems we can use arp-scan to discover the IP addresses of any other interfaces they may have.
+
+The ARP response from such systems will always use the MAC address of the local interface, not the remote one.  This is a type of [proxy arp](http://en.wikipedia.org/wiki/Proxy_arp) that allows a host to reach any of the interface addresses of systems connected 
+to the same network without requiring an IP route entry.
+
+The example below shows the response from a Linux system with two ethernet interfaces:
+<pre>
+$ arp-scan --interface=eth0 192.168.1.1 10.0.105.225
+
+192.168.1.1     00:c0:9f:09:b8:db       QUANTA COMPUTER, INC.
+10.0.105.225    00:c0:9f:09:b8:db       QUANTA COMPUTER, INC.
+</pre>
+
+<pre>
+eth0      Link encap:Ethernet  HWaddr 00:C0:9F:09:B8:DB
+          inet addr:192.168.1.1  Bcast:192.168.1.255  Mask:255.255.255.0
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:5286713 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:13479278 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000
+          RX bytes:1140473784 (1.0 GiB)  TX bytes:4259317135 (3.9 GiB)
+
+eth1      Link encap:Ethernet  HWaddr 00:D0:B7:40:D1:61
+          inet addr:10.0.105.225  Bcast:10.0.105.255  Mask:255.255.255.224
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:2673325 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:2409354 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000
+          RX bytes:2218626602 (2.0 GiB)  TX bytes:417690392 (398.3 MiB)
+</pre>
+
+Here is another example, this time from a Cisco router that is using 802.1Q VLAN sub-interfaces:
+<pre>
+$ arp-scan --interface=eth0 192.168.1.251 172.18.0.1 172.18.2.1
+
+192.168.1.251   00:04:27:6a:5d:a1       Cisco Systems, Inc.
+172.18.0.1      00:04:27:6a:5d:a1       Cisco Systems, Inc.
+172.18.2.1      00:04:27:6a:5d:a1       Cisco Systems, Inc.
+</pre>
+
+<pre>
+interface FastEthernet0/1.50
+ encapsulation dot1Q 50
+ ip address 172.18.0.1 255.255.255.0
+!
+interface FastEthernet0/1.100
+ encapsulation dot1Q 100
+ ip address 192.168.1.251 255.255.255.0
+!
+interface FastEthernet0/1.300
+ encapsulation dot1Q 300
+ ip address 172.18.2.1 255.255.255.0
+</pre>
+
+Here is a negative example from a Solaris 9 system that does not exhibit this behaviour.  In this case, the system only responds to the request for the local interface IP:
+
+<pre>
+$ arp-scan --interface=eth0 192.168.1.150 10.0.0.1
+Interface: eth0, datalink type: EN10MB (Ethernet)
+Starting arp-scan 1.2 (ether-scan-engine 1.3) with 2 hosts
+192.168.1.150   08:00:20:a0:09:a4       SUN MICROSYSTEMS INC.
+
+3 packets received by filter, 0 packets dropped by kernel
+Ending arp-scan: 2 hosts scanned in 0.749 seconds (2.67 hosts/sec).  1 responded
+</pre>
+
+<pre>
+qfe0: flags=1000843<UP,BROADCAST,RUNNING,MULTICAST,IPv4> mtu 1500 index 2
+        inet 192.168.1.150 netmask ffffff00 broadcast 192.168.1.255
+qfe1: flags=1000803<UP,BROADCAST,MULTICAST,IPv4> mtu 1500 index 3
+        inet 10.0.0.1 netmask ff000000 broadcast 10.255.255.255
+</pre>
+
+So far, I know of the following operating systems that respond to ARP requests for remote interface addresses:
+
+* Linux
+* Cisco IOS
+
+The following operating systems are known not to respond to ARP requests for remote interface addresses:
+
+* Solaris
+* Windows NT 4
+
+## Setting ar$spa to the destination address
+
+**WARNING: Setting `ar$spa` to the destination IP address can disrupt target system operation**
+
+You can use the `--arpspa=dest` option to set the `ar$spa` field in the ARP request to the same IP address as the target.  For single targets you could achieve the same effect by specifying the same IP address in the `arpspa` option and also the target IP address, but `--arpspa=dest` has the advantage that it works for multiple targets too.
+
+Many systems interpret this as a promiscuous ARP, and assume there must be an IP address clash if they receive an ARP request for their own address.  For this reason you should use `--arpspa=dest` with care, as it can disrupt some systems.  In some ways this is an ARP version of the 1997-vintage LAND attack.
+
+Here is an example of this against a Windows XP SP2 system.  The windows system responds to the ARP request, but also logs an IP address conflict error.
+
+<pre>
+$ arp-scan --interface=eth0 --arpspa=dest 192.168.124.11
+Interface: eth0, datalink type: EN10MB (Ethernet)
+Starting arp-scan 1.5.2 with 1 hosts (http://www.nta-monitor.com/tools/arp-scan/)
+192.168.124.11  00:0f:1f:5c:d1:13       WW PCBA Test
+</pre>
+
+![Windows_xp_ip_address_conflict](https://user-images.githubusercontent.com/5235590/215590445-cf4ed1b9-849c-42c3-bc61-240c83a42607.png)
+
+## Debugging with `--verbose`
+
+If you specify the `--verbose` option `arp-scan` will display additional debugging output, which can be useful in some circumstances.  Here is an example:
+<pre>
+$ arp-scan --interface=eth0 --verbose 192.168.1.0/29
+Interface: eth0, datalink type: EN10MB (Ethernet)
+DEBUG: pcap filter string: "arp and ether dst 00:02:b3:bb:5c:11"
+DEBUG: Loaded 9978 IEEE OUI/Vendor entries from /usr/local/share/arp-scan/ieee-oui.txt.
+DEBUG: Loaded 1781 IEEE IAB/Vendor entries from /usr/local/share/arp-scan/ieee-iab.txt.
+DEBUG: Loaded 4 MAC/Vendor entries from /usr/local/share/arp-scan/mac-vendor.txt.
+DEBUG: pkt len=64 bytes, bandwidth=256000 bps, interval=2000 us
+Starting arp-scan 1.5.2 with 8 hosts (http://www.nta-monitor.com/tools/arp-scan/)
+192.168.1.1     00:c0:9f:09:b8:db       QUANTA COMPUTER, INC.
+192.168.1.3     00:02:b3:bb:66:98       Intel Corporation
+192.168.1.4     00:02:b3:bb:5c:09       Intel Corporation
+192.168.1.5     00:02:a5:90:c3:e6       Compaq Computer Corporation
+192.168.1.6     00:c0:9f:0b:91:d1       QUANTA COMPUTER, INC.
+---     Pass 1 complete
+---     Pass 2 complete
+
+8 packets received by filter, 0 packets dropped by kernel
+Ending arp-scan 1.5.2: 8 hosts scanned in 0.895 seconds (8.94 hosts/sec).  5 responded
+</pre>
+
+We can see that specifying the `--verbose` option has added the following additional items of information to the arp-scan output:
+
+* The filter string use by `libpcap` to capture ARP responses: `pcap filter string: "arp and ether dst 00:02:b3:bb:5c:11"`
+* The number of vendor string entries loaded from the OUI, IAB and MAC/Vendor files, and the locations of these files.
+* The packet interval calculation for the desired output bandwidth.
+* Details of when each pass is complete.  In this example we see that all hosts have responded after the first pass, which is typical behaviour.
+
+## 802.1Q VLAN Hopping
+
+Specifying the `--vlan` (`-Q`) option causes an 802.1Q header containing the specified VLAN number to be added to the outgoing ARP request frames as shown in the diagram below.
+
+![Ethernet-8021q-frame](https://user-images.githubusercontent.com/5235590/215592076-3e79d42e-279d-4b38-9af2-7f08c4f387f4.png)
+
+Irrespective of whether the `--vlan` option was specified, arp-scan will always receive ARP replies either with or without an 802.1Q header, and will display `(802.1Q VLAN=<n>)` to indicate a response containing a 802.1Q header and show the VLAN number.
+
+If the system running arp-scan is on a switch trunk port, then the `--vlan` option can be used to scan systems in any VLAN.
+
+## Writing responses to a PCAP Savefile
+
+If the `--pcapsavefile` (`-W`) option is used, then the received ARP replies are written to the specified PCAP savefile in addition to being displayed in the normal way.
+
+This option can be useful if you want to perform additional analysis on the received ARP responses.
+
+Here is an example showing the use of the `--pcapsavefile` option, and analysis of the PCAP savefile with tcpdump.
+
+<pre>
+$ arp-scan -I eth0 --pcapsavefile=arp-pcap 192.168.124.1
+Interface: eth0, datalink type: EN10MB (Ethernet)
+Starting arp-scan 1.7 with 1 hosts (http://www.nta-monitor.com/tools/arp-scan/)
+192.168.124.1   00:c0:9f:09:b8:db       QUANTA COMPUTER, INC.
+</pre>
+
+<pre>
+$ tcpdump -n -r arp-pcap
+reading from file arp-pcap, link-type EN10MB (Ethernet)
+10:53:33.029285 arp reply 192.168.124.1 is-at 00:c0:9f:09:b8:db
+</pre>
+
+# Unusual Behaviour
+
+Here is a list of strange behaviour that I've noticed while using `arp-scan`.
+
+## Duplicate ARP replies
+
+Some systems have been observed to send multiple ARP responses to a single ARP request.  `arp-scan` flags these duplicate responses as `DUP: n` in the output, where `n` is the number of times we've seen this reply.
+
+Here is an example from an arp-scan against a Class-C network.  The `-N` option is the short form of `--nodns`, which prevents any DNS lookups; and `-r 1` is the short form for `--retry=1`, which ensures that only one ARP request is sent.
+<pre>
+% arp-scan -N -r 1 -s 192.168.1.40 192.168.1.0/24
+Interface: eth0, datalink type: EN10MB (Ethernet)
+Starting arp-scan 1.2 (ether-scan-engine 1.3) with 256 hosts
+192.168.1.33    00:00:5e:00:01:ca       USC INFORMATION SCIENCES INST
+192.168.1.34    00:0b:46:e4:8d:6d       Cisco
+192.168.1.34    00:0b:46:e4:8d:6d       Cisco (DUP: 2)
+192.168.1.45    00:0a:b7:9b:b7:7a       Cisco Systems
+192.168.1.46    00:0a:b7:9b:b7:01       Cisco Systems
+</pre>
+We see that the Cisco system with IP address 192.168.1.34 and MAC address 00:0b:46:e4:8d:6d responds twice to the single ARP request.
+
+Here is the tcpdump output from another example:
+<pre>
+00:0b:db:1c:59:e7 > ff:ff:ff:ff:ff:ff, ethertype ARP, length 42: arp who-has 192.168.1.99 tell 192.168.1.102
+                         0001 0800 0604 0001 000b db1c 59e7 c0a8
+                         0166 0000 0000 0000 c0a8 0163
+00:e0:b6:06:9d:1d > 00:0b:db:1c:59:e7, ethertype ARP, length 60: arp reply 192.168.1.99 is-at 00:e0:b6:06:9d:1d
+                         0001 0800 0604 0002 00e0 b606 9d1d c0a8
+                         0163 000b db1c 59e7 c0a8 0166 0000 0000
+                         0000 0000 0000 0000 0000 0000 0000
+00:e0:b6:06:9d:1d > 00:0b:db:1c:59:e7, ethertype ARP, length 60: arp reply 192.168.1.99 is-at 00:e0:b6:06:9d:1d
+                         0001 0800 0604 0002 00e0 b606 9d1d c0a8
+                         0163 000b db1c 59e7 c0a8 0166 0000 0000
+                         0000 0000 0000 0000 0000 0000 0000
+</pre>
+Here the ARP request is sent, and the first reply comes back in 252us followed by a second reply 262us after the first. The vendor OUI for this device is "Entrada Networks".
+
+I do not know what causes this behaviour, and suspect that it is a bug in the IP stack.  If anyone knows the cause, please let me know.
+
+# Keeping the vendor data up to date
+
+The data used to decode the vendor string from the Ethernet MAC address is kept in three files:
+
+* ieee-oui.txt - IEEE OUI data
+* ieee-iab.txt - IEEE IAB data
+* mac-vendor.txt - Manual ARP/Vendor mappings
+
+The first two of these are generated from the data on the IEEE website; the last one is manually maintained by the arp-scan author.
+
+Each new release of arp-scan will contain updated versions of all three files.  However you can also update them yourself between releases, and it is suggested that you update from time to time to ensure that the data is up to date.
+
+You can update the file using the Perl script `get-oui`, which is included in the `arp-scan` distribution.
+
+To use these scripts, first change directory to the place where these files are stored.  The exact location depends on what was selected when arp-scan was configured, but it is generally `/usr/local/share/arp-scan` or `/usr/share/arp-scan`.  Ensure that you have write access in this directory (which normally means that you'll need to be root).
+
+Then run the two scripts.  If you specify the `-v` (verbose) option, then they will display progress messages.  The scripts will rename any existing ieee-oui.txt file to .bak.
+
+Below is an example of these scripts being run.
+
+<pre>
+$ get-oui -v
+Renaming ieee-oui.txt to ieee-oui.txt.bak
+Fetching OUI data from http://standards.ieee.org/regauth/oui/oui.txt
+Fetched 1612386 bytes
+Opening output file ieee-oui.txt
+10164 OUI entries written to file ieee-oui.txt
+
+$ get-iab -v
+Renaming ieee-iab.txt to ieee-iab.txt.bak
+Fetching IAB data from http://standards.ieee.org/regauth/oui/iab.txt
+Fetched 277016 bytes
+Opening output file ieee-iab.txt
+1843 IAB entries written to file ieee-iab.txt
+</pre>
+
+The latest ''mac-vendor.txt'' is available from the [[Arp-scan mac vendor file]].  This is a small text file, and it is updated less frequently than the IEEE-maintained files.  You can cut and paste this file over your version if it is updated.
