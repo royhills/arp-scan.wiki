@@ -1,3 +1,5 @@
+### Note: I am in the process of converting the arp-scan wiki to github. This will be removed when the conversion is complete.
+
 # Introduction to arp-scan
 `arp-scan` is a command-line tool for system discovery and fingerprinting.  It constructs and sends ARP requests to the specified IP addresses, and displays any responses that are received.
 
@@ -280,3 +282,124 @@ Sometimes, an operating system can give different fingerprints  depending on the
 Sometimes the fact that two different operating systems share a common ARP fingerprint string points to a re-use of networking code. One example of this is Windows NT and FreeBSD.
 
 If you find a system that `arp-fingerprint` reports as `UNKNOWN`,  and  you know what operating system it is running, please report it as an issue on github  so I  can  include it in future versions. Please include the exact version of the operating system if  you  know  it,  as  fingerprints  sometimes change between versions.
+
+# Changing the destination MAC Address
+`arp-scan` sends the ARP requests to the Ethernet broadcast address `ff:ff:ff:ff:ff:ff` by default, but this can be changed with the `--destaddr` option.
+
+An interface that is not in promiscuous mode will pass Ethernet packets to the operating system if the destination address is one of:
+
+* The Ethernet broadcast address `ff:ff:ff:ff:ff:ff`;
+* The interface's unicast address; or
+* An Ethernet multicast address that the system is listening on.
+
+You can always use the target system's MAC address as the target if you know it.  This can be useful to check that a given system with known IP and MAC addresses is present on the LAN, and it has the advantage that it is quieter than using the broadcast because it won't be received by all network stations.
+
+Below is an example of using a host's unicast MAC address.  In this example, we first use `arp-scan` with the default broadcast destination to determine the host's MAC address, and then run `arp-scan` again specifying the host's MAC address as the detination.
+
+<pre>
+$ arp-scan --interface=eth0 192.168.1.1
+Interface: eth0, datalink type: EN10MB (Ethernet)
+Starting arp-scan 1.5.2 with 1 hosts (http://www.nta-monitor.com/tools/arp-scan/)
+192.168.1.1   00:c0:9f:09:b8:db       QUANTA COMPUTER, INC.
+</pre>
+<pre>
+$ arp-scan --interface=eth0 --destaddr=00:c0:9f:09:b8:db 192.168.1.1
+Interface: eth0, datalink type: EN10MB (Ethernet)
+Starting arp-scan 1.5.2 with 1 hosts (http://www.nta-monitor.com/tools/arp-scan/)
+192.168.1.1   00:c0:9f:09:b8:db       QUANTA COMPUTER, INC.
+</pre>
+
+If you send the ARP requests to an Ethernet multicast address it will only be received by those systems that are listening on that multicast address, or have set their Ethernet interface into promiscuous mode (and therefore receive all packets).  This can be used to find systems that are running in promiscuous mode, or listen on particular multicast addresses.
+
+The table below shows some common Ethernet multicast addresses:
+
+| **Multicast Address** | **Description** |
+|---|---|
+| 01:00:0c:cc:cc:cc | CDP (Cisco Discovery Protocol) |
+| 01:00:0c:cc:cc:cd | SSTP (Shared Spanning Tree Protocol) |
+| 01:80:c2:00:00:00 | Spanning Tree |
+| 01:00:5e:00:00:05 | OSPF |
+| 01:00:5e:00:00:12 | VRRP |
+| 03:00:c7:00:00:ee | HP network teaming |
+
+# Detecting Systems Listening to OSPF Multicasts
+
+This example shows the use of the `--destaddr` option with the OSPF multicast address to detect systems listing to OSPF multicasts.
+
+First we scan three systems using the default options.  The IP addresses are 192.168.1.1, 192.168.1.204 and 192.168.1.254, which are running Linux 2.6.19, Windows 2003 and Cisco IOS 12.2(29) respectively.  All three systems respond as expected.
+<pre>
+$ arp-scan --interface=eth0 192.168.1.1 192.168.1.204 192.168.1.254
+Interface: eth0, datalink type: EN10MB (Ethernet)
+Starting arp-scan 1.6.2 with 3 hosts (http://www.nta-monitor.com/tools/arp-scan/)
+192.168.1.1   00:c0:9f:09:b8:db       QUANTA COMPUTER, INC.
+192.168.1.204 00:11:43:0f:f2:dd       DELL INC.
+192.168.1.254 00:60:5c:f4:c6:f4       CISCO SYSTEMS, INC.
+</pre>
+Next we scan the same systems, but specify `--destaddr=01:00:5e:00:00:05` to set the Ethernet destination address to the OSPF multicast address.  Only the Cisco router responds, because that is the only system that is listening to the OSPF multicast address.
+<pre>
+$ arp-scan --interface=eth0 --destaddr=01:00:5e:00:00:05 192.168.1.1 192.168.1.204 192.168.1.254
+Interface: eth0, datalink type: EN10MB (Ethernet)
+Starting arp-scan 1.6.2 with 3 hosts (http://www.nta-monitor.com/tools/arp-scan/)
+192.168.1.254 00:60:5c:f4:c6:f4       CISCO SYSTEMS, INC.
+</pre>
+
+# Detecting Promiscuous Mode Interfaces
+
+First we scan three systems using the default options.  The IP addresses are 192.168.1.1, 192.168.1.204 and 192.168.1.254, which are running Linux 2.6.19, Windows 2003 and Cisco IOS 12.2(29) respectively.  All three systems respond as expected.
+<pre>
+$ arp-scan --interface=eth0 192.168.1.1 192.168.1.204 192.168.1.254
+Interface: eth0, datalink type: EN10MB (Ethernet)
+Starting arp-scan 1.6.2 with 3 hosts (http://www.nta-monitor.com/tools/arp-scan/)
+192.168.1.1   00:c0:9f:09:b8:db       QUANTA COMPUTER, INC.
+192.168.1.204 00:11:43:0f:f2:dd       DELL INC.
+192.168.1.254 00:60:5c:f4:c6:f4       CISCO SYSTEMS, INC.
+</pre>
+Next we scan the same systems, but specify `--destaddr=01:00:01:02:03:04` to set the Ethernet destination address to an unassigned multicast address.  Only the Linux system responds, because it is running tcpdump which has put its Ethernet interface into promiscuous mode.
+<pre>
+$ arp-scan --interface=eth0 --destaddr=01:00:01:02:03:04 192.168.1.1 192.168.1.204 192.168.1.254
+Interface: eth0, datalink type: EN10MB (Ethernet)
+Starting arp-scan 1.6.2 with 3 hosts (http://www.nta-monitor.com/tools/arp-scan/)
+192.168.1.1   00:c0:9f:09:b8:db       QUANTA COMPUTER, INC.
+</pre>
+
+# ARP Ethernet Frame Padding
+
+ARP packets are only 28 bytes long, which is shorter than the minimum Ethernet frame length of 46 bytes. Therefore each ARP packet must be followed by at least 18 bytes of padding. If the ARP implementation doesn't pad the outgoing ARP frames, then the Ethernet driver must do so.
+
+The diagram below shows an ARP packet within an Ethernet frame with padding to achieve the minimum Ethernet frame size.
+
+![Ethernet-padding](https://user-images.githubusercontent.com/5235590/215562908-9401a97a-8171-4588-a042-62792898b76c.png)
+
+`arp-scan` can add arbitary padding data to the outgoing ARP requests with the `--padding` option.  If the `--verbose` option is specified, then `arp-scan` will report any non-zero padding on received ARP responses.
+
+Most implementations will pad up to the minimum frame length with zero bytes, but not all implementations do this.  Below are some examples of systems that return non-zero padding bytes:
+
+<pre>
+$ arp-scan --interface=eth0 --padding=0102030405060708 --verbose 192.168.1.0/24 | grep Padding
+192.168.1.147   00:11:24:84:a1:b2   Apple Computer          Padding=555555555555555555555555555555555555
+192.168.1.153   00:10:db:26:4d:52   Juniper Networks, Inc.  Padding=888888888888888888888888888888888888
+192.168.1.158   08:00:20:a0:09:a4   SUN MICROSYSTEMS INC.   Padding=555555555555555555555555555555555555
+192.168.1.190   00:00:aa:84:eb:0c   XEROX CORPORATION       Padding=01020304050607080000000000000000000000000000
+192.168.1.192   00:30:c1:cd:3a:13   HEWLETT-PACKARD         Padding=010203040506070800000000000000000000
+192.168.1.249   00:90:27:57:c1:f3   INTEL CORPORATION       Padding=000000000000000000000000000089322ba2
+192.168.1.250   00:06:d7:55:0f:40   Cisco Systems, Inc.     Padding=00000000000000000000000000000000000005060708
+</pre>
+
+In the example above, the systems are:
+
+| **IP Address** | **Operating System** | **Notes** |
+|---|---|---|
+| 192.168.1.147 | MacOS 10.4 | pads with 18 bytes of 0x55 (binary 01010101) |
+| 192.168.1.153 | NetScreen ScreenOS 5.0.0 | pads with 18 bytes of 0x88 (binary 10001000) |
+| 192.168.1.158 | Solaris 8/SPARC, qfe Ethernet | pads with 18 bytes of 0x55 (binary 01010101) |
+| 192.168.1.190 | Xerox Phaser 6200 | re-uses the padding from the ARP request frame |
+| 192.168.1.192 | HP JetDirect | re-uses the padding from the ARP request frame |
+| 192.168.1.249 | Linux with eepro100 driver | adds four non-zero bytes at the end of the padding |
+| 192.168.1.250 | Cisco Catalyst IOS 12.0 | adds part of the padding from the request frame |
+
+I have not performed much investigation on ARP frame padding, and I suspect that there are more oddities waiting to be discovered.
+
+# 802.2 LLC/SNAP Framing
+By default, arp-scan sends ARP requests using Ethernet-II Ethernet framing, which is the standard Ethernet framing for TCP/IP.  If the `--llc` `(-L)` option is specified, then arp-scan will send ARP requests using IEEE 802.2 LLC/SNAP Framing instead, as defined in RFC 1042 "Standard for the transmission of IP datagrams over IEEE 802 networks".
+
+[[Image:Ethernet-snap-frame.png|thumb|left|1000px|ARP Packet with 802.2 LLC/SNAP Framing]]
