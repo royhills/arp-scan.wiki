@@ -1,42 +1,47 @@
 ### Note: I am in the process of converting the arp-scan wiki to github. This will be removed when the conversion is complete.
 
 # Introduction to arp-scan
+
 `arp-scan` is a command-line tool for system discovery and fingerprinting.  It constructs and sends ARP requests to the specified IP addresses, and displays any responses that are received.
 
 `arp-scan` allows you to:
 
 * Send ARP packets to any number of destination hosts, using a configurable output bandwidth or packet rate. This is useful for system discovery, where you may need to scan large address spaces.
-* Construct the outgoing ARP packet in a flexible way. `arp-scan` gives control of all of the fields in the ARP packet and the fields in the Ethernet frame header.
+* Construct the outgoing ARP packet in a flexible way. `arp-scan` gives control of all of the fields in the ARP packet, the fields in the Ethernet frame header and any padding data after the ARP packet.
 * Decode and display any returned packets. `arp-scan` will decode and display any received ARP packets and lookup the vendor using the MAC address.
 * Fingerprint IP hosts using the `arp-fingerprint` tool.
+
 # Introduction to the ARP protocol
+
 ARP (Address Resolution Protocol) is a protocol that determines the link-layer (layer-2) address for a given network layer (layer-3) address.  ARP is defined in RFC 826 *An Ethernet Address Resolution Protocol*.
 
 The ARP protocol is designed to allow it to be used for any link-layer and network-layer protocols. However in practice it is only used for Ethernet (including 802.11 wireless) and IPv4, and we assume these protocols throughout this document. IPv6 uses NDP (neighbour discovery protocol) instead, which is a different protocol.
 
 ARP is a non-routable protocol, and can therefore only be used between systems on the same Ethernet network.
+
 # ARP Packet Diagram
+
 The diagram below shows an example ARP packet within an Ethernet frame:
 
 ![Arp-frame](images/Arp-frame.png)
 
-The Ethernet frame contains the ''MAC header'' followed by the ''ARP packet data''.  Both the MAC header and ARP packet data consist of a number of fields, each of which contains sample data in hexadecimal and a field name. The field names in the ARP packet data are from RFC 826. The numbers in multi-byte fields are in network byte order, or big endian, with the high value byte first.
+The Ethernet frame contains the `MAC header` followed by the `ARP packet data`.  Both the MAC header and ARP packet data consist of a number of fields, each of which contains sample data in hexadecimal and a field name. The field names in the ARP packet data are from RFC 826. The numbers in multi-byte fields are in network byte order (big endian).
 
-In the diagram, the packet is an ARP request (ar$op = 0001) for the IP address 10.0.0.2 (ar$tpa).  It was sent from the system with MAC address 00:C0:9F:09:B8:DB (both MAC source address and ar$sha) and IP address 10.0.0.1 (ar$spa).  The packet is sent to the all stations broadcast address FF:FF:FF:FF:FF:FF (MAC destination address).
+In the diagram, the packet is an ARP request (`ar$op = 0001`) for the IP address `10.0.0.2` (`ar$tpa`).  It was sent from the system with MAC address `00:C0:9F:09:B8:DB` (both MAC source address and `ar$sha`) and IP address `10.0.0.1` (`ar$spa`).  The packet is sent to the all stations broadcast address `FF:FF:FF:FF:FF:FF` (MAC destination address).
 
-This packet is displayed by ''tcpdump'' as follows:
+This packet is displayed by `tcpdump` as follows:
 
-<pre>
+```
 00:c0:9f:09:b8:db > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: arp who-has 10.0.0.2 tell 10.0.0.1
-</pre>
+```
 
 And a raw hex dump of the packet, including the Ethernet MAC header is:
 
-<pre>
+```
 ff ff ff ff ff ff 00 c0 9f 09 b8 db 08 06 00 01
 08 00 06 04 00 01 00 c0 9f 09 b8 db 0a 00 00 01
 00 00 00 00 00 00 0a 00 00 02  
-</pre>
+```
 
 The two tables below describe the fields in the Ethernet MAC header and the ARP protocol data.
 
@@ -71,8 +76,6 @@ The length of the ARP protocol data is 28 bytes (224 bits).  This is less than t
 arp-scan can be used to discover IP hosts on the local network.  It can discover all hosts, including those that block all IP traffic such as firewalls and systems with ingress filters.
 
 arp-scan works on Ethernet and 802.11 wireless networks. It does not support serial links such as PPP or SLIP, because ARP is not supported on them.
-
-~~You will need to be root, or arp-scan must be SUID root,  in  order  to run  arp-scan,  because  the  functions  that it uses to read and write Ethernet packets require root privilege.~~
 
 # Discovering all hosts on the local network
 
@@ -129,11 +132,11 @@ Starting arp-scan 1.5.2 with 256 hosts (http://www.nta-monitor.com/tools/arp-sca
 Ending arp-scan 1.5.2: 256 hosts scanned in 1.717 seconds (149.10 hosts/sec).  33 responded
 </pre>
 
-Here `arp-scan` scans the 192.168.1.0/24 network attached to eth0.  It sends an ARP request for each IP address in the attached network (including the network and broadcast addresses) and for each host that responds, it displays the host's IP address, MAC address and the vendor string corresponding to the MAC address (this is generally determined by the first three bytes of the MAC address).
+Here `arp-scan` scans the `192.168.1.0/24` network attached to `eth0`.  It sends an ARP request for each IP address in the attached network (including the network and broadcast addresses) and for each host that responds, it displays the host's IP address, MAC address and the vendor string corresponding to the MAC address (this is generally determined by the first three bytes of the MAC address).
 
 Any hosts that respond to the ARP request are displayed in the format:
 
-<IP Address>   <Hardware Address>   <Vendor Details>
+`<IP Address>   <Hardware Address>   <Vendor Details>`
 
 The IP address, Hardware address and vendor details are each separated by a single TAB character.
 There is always a single blank line between the last responding system and the statistics display.
@@ -143,6 +146,7 @@ There is always a single blank line between the last responding system and the s
 Although `arp-scan` reports the datalink type as `EN10MB`, this does not necessarily mean that it is 10Mbit Ethernet; it could by any type (10Mbit, 100Mbit, 1Gbit or 802.11a/b/g).  `EN10MB` is the name used by libpcap for all types of Ethernet.
 
 # Specifying a list of IP addresses
+
 It is possible to specify a list of IP addresses to send ARP requests for instead of using `--localnet` to specify all the addresses within the attached network.  There are five ways to specify the list of target addresses:
 
 * Specify a list of IP addresses as arguments, e.g. `arp-scan --interface=eth0 192.168.1.1 192.168.1.2 192.168.1.3`
@@ -151,7 +155,7 @@ It is possible to specify a list of IP addresses to send ARP requests for instea
 * Specify the inclusive address range in `<start>-<end>` format, e.g. `arp-scan --interface=eth0 192.168.1.3-192.168.1.27`
 * Read the list of IP addresses from a file, e.g. `arp-scan --interface=eth0 --file=ip-address-list.txt`
 
-For the network specifications, `<network>/<bits>` and `<network>:<netmask>`, the resulting list of IP addresses includes the network and broadcast addresses.  When reading the IP addresses from a file, the file should contain one IP address per line.
+For the network specifications, `<network>`/`<bits>` and `<network>`:`<netmask>`, the resulting list of IP addresses includes the network and broadcast addresses.  When reading the IP addresses from a file, the file should contain one IP address per line.
 
 It is possible to use hostnames instead of IP addresses, e.g. `arp-scan --interface=eth0 orion`.  This will lookup the IP address for `orion` with `gethostbyname()`.  It is possible to disable this, so that all arguments must be IP addresses, with the `--numeric` option.  In this case, the `inet_pton()` function is used to convert the IP address string.
 
@@ -176,9 +180,10 @@ Ending arp-scan 1.5.2: 8 hosts scanned in 0.885 seconds (9.04 hosts/sec).  5 res
 </pre>
 
 # Using an interface without an IP address
+
 You can still use arp-scan even if the interface does not have an IP address.  If you use `arp-scan` in this way, it will use the IP address of `0.0.0.0` for the `ar$sha` field in the ARP packet unless you specify the IP address to use with the `-arpsha` option.
 
-Some operating systems will only respond to ARP requests if the IP address specified in the `ar$sha` field is "plausible".  The exact rules vary between operating systems, but the most common is that the address in `ar$sha` must be within the IP network of the interface that the ARP request is received on.  This is explored further in the fingerprinting section.
+Some operating systems will only respond to ARP requests if the IP address specified in the `ar$sha` field is plausible.  The exact rules vary between operating systems, but the most common is that the address in `ar$sha` must be within the IP network of the interface that the ARP request is received on.  This is explored further in the fingerprinting section.
 
 # Memory Usage
 
@@ -435,6 +440,7 @@ Starting arp-scan 1.7.1 with 1 hosts (http://www.nta-monitor.com/tools/arp-scan/
 </pre>
 
 # Other Techniques
+
 ## Identifying secondary IP addresses
 
 If two or more IP addresses respond with the same MAC address then, assuming it's not proxy ARP or an interface on a different network segment, this indicates that the IP addresses are on the same network interface.
@@ -465,6 +471,7 @@ eth0:1    Link encap:Ethernet  HWaddr 00:0B:DB:1C:59:E7
 </pre>
 
 ## Identifying interfaces on the same system
+
 Systems with multiple interfaces often (but not always) have MAC addresses that are very close together.  This is because the interface cards in a batch typically have sequential addresses.  When a system is built, the interface cards are typically all sourced from the same batch.  Also, multi-port network cards invariably have sequential MAC addresses for the individual ports.
 
 Here is an example taken from the arp-scan output from six different scans on different Ethernet network segments:
@@ -557,6 +564,7 @@ Linux, like many other operating systems, will only respond to an ARP request if
 However, Linux also replies if the IP address in `ar$spa` is routed through the interface that the ARP request is received on.  This allows you to determine the IP networks that are routed via a given interface on Linux, and any other operating systems that behave in the same way.
 
 ## 802.11 wireless networks
+
 `arp-scan` works on 802.11 wireless (wifi) networks in exactly the same way as it does on conventional Ethernet networks, because wireless networks use the same Ethernet data-link protocol as normal Ethernet.
 
 The main differences when running `arp-scan` on wireless networks are:
@@ -599,6 +607,7 @@ We can see that there are two hosts on the wireless network: the access point at
 Note that the discovered MAC address for the access point is not the same as the access point MAC address reported by iwconfig, although they are so close that they obviously belong to the same device.  I suspect that the wireless ethernet interface on this AP does not actually have an IP address, but is bridged to the LAN interface which does.
 
 ## Determining the interface netmask
+
 Some systems only answer ARP requests where the address in `ar$spa` is within the IP network of the interface that the request is received on.  You can use this behaviour to determine the interface netmask on these systems as follows:
 * First discover the system's IP address - this gives you an address that is within the system's interface network;
 * Next use a [binary search](http://en.wikipedia.org/wiki/Binary_search) to locate the lowest address in the interface network. For this search, use zero as the lower bound, and the interface IP as the upper bound;
@@ -892,5 +901,3 @@ Fetched 277016 bytes
 Opening output file ieee-iab.txt
 1843 IAB entries written to file ieee-iab.txt
 </pre>
-
-The latest ''mac-vendor.txt'' is available from the [[Arp-scan mac vendor file]].  This is a small text file, and it is updated less frequently than the IEEE-maintained files.  You can cut and paste this file over your version if it is updated.
