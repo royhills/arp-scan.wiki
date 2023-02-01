@@ -18,7 +18,7 @@ ARP is a non-routable protocol, and can therefore only be used between systems o
 # ARP Packet Diagram
 The diagram below shows an example ARP packet within an Ethernet frame:
 
-![Arp-frame](https://user-images.githubusercontent.com/5235590/215532875-bbdc85a9-b805-4648-958b-4361d1d17acf.png)
+![Arp-frame](/images/Arp-frame.png)
 
 The Ethernet frame contains the ''MAC header'' followed by the ''ARP packet data''.  Both the MAC header and ARP packet data consist of a number of fields, each of which contains sample data in hexadecimal and a field name. The field names in the ARP packet data are from RFC 826. The numbers in multi-byte fields are in network byte order, or big endian, with the high value byte first.
 
