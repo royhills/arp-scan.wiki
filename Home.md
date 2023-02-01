@@ -368,7 +368,7 @@ ARP packets are only 28 bytes long, which is shorter than the minimum Ethernet f
 
 The diagram below shows an ARP packet within an Ethernet frame with padding to achieve the minimum Ethernet frame size.
 
-![Ethernet-padding](https://user-images.githubusercontent.com/5235590/215562908-9401a97a-8171-4588-a042-62792898b76c.png)
+![Ethernet-padding](images/Ethernet-padding.png)
 
 `arp-scan` can add arbitary padding data to the outgoing ARP requests with the `--padding` option.  If the `--verbose` option is specified, then `arp-scan` will report any non-zero padding on received ARP responses.
 
@@ -403,7 +403,7 @@ I have not performed much investigation on ARP frame padding, and I suspect that
 
 By default, arp-scan sends ARP requests using Ethernet-II Ethernet framing, which is the standard Ethernet framing for TCP/IP.  If the `--llc` `(-L)` option is specified, then arp-scan will send ARP requests using IEEE 802.2 LLC/SNAP Framing instead, as defined in RFC 1042 "Standard for the transmission of IP datagrams over IEEE 802 networks".
 
-![Ethernet-snap-frame](https://user-images.githubusercontent.com/5235590/215565445-e275e3ad-3dbb-4f26-afd1-5671fd164d0f.png)
+![Ethernet-snap-frame](images/Ethernet-snap-frame.png)
 
 Irrespective of whether the `--llc` option is specified, arp-scan will always receive ARP responses in either Ethernet-II or 802.2 format, and will display `(802.2 LLC/SNAP)` to indicate an 802.2 format ARP response.
 
@@ -754,7 +754,7 @@ Starting arp-scan 1.5.2 with 1 hosts (http://www.nta-monitor.com/tools/arp-scan/
 192.168.124.11  00:0f:1f:5c:d1:13       WW PCBA Test
 </pre>
 
-![Windows_xp_ip_address_conflict](https://user-images.githubusercontent.com/5235590/215590445-cf4ed1b9-849c-42c3-bc61-240c83a42607.png)
+![Windows_xp_ip_address_conflict](images/Windows_xp_ip_address_conflict.png)
 
 ## Debugging with `--verbose`
 
@@ -791,7 +791,7 @@ We can see that specifying the `--verbose` option has added the following additi
 
 Specifying the `--vlan` (`-Q`) option causes an 802.1Q header containing the specified VLAN number to be added to the outgoing ARP request frames as shown in the diagram below.
 
-![Ethernet-8021q-frame](https://user-images.githubusercontent.com/5235590/215592076-3e79d42e-279d-4b38-9af2-7f08c4f387f4.png)
+![Ethernet-8021q-frame](images/Ethernet-8021q-frame.png)
 
 Irrespective of whether the `--vlan` option was specified, arp-scan will always receive ARP replies either with or without an 802.1Q header, and will display `(802.1Q VLAN=<n>)` to indicate a response containing a 802.1Q header and show the VLAN number.
 
