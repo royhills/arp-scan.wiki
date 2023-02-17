@@ -1,15 +1,14 @@
-**This has been converted from the old mediawiki based arp-scan wiki to github
-wiki. It needs an update but should still be useful and mainly correct**
+**This has been converted from the old mediawiki based *arp-scan* wiki to github wiki. It needs an update but should still be useful and mainly correct**
 
 # Introduction to arp-scan
 
-`arp-scan` is a command-line tool for system discovery and fingerprinting.  It constructs and sends ARP requests to the specified IP addresses, and displays any responses that are received.
+*arp-scan* is a command-line tool for system discovery and fingerprinting.  It constructs and sends ARP requests to the specified IP addresses, and displays any responses that are received.
 
-`arp-scan` allows you to:
+*arp-scan* allows you to:
 
 * Send ARP packets to any number of destination hosts, using a configurable output bandwidth or packet rate. This is useful for system discovery, where you may need to scan large address spaces.
-* Construct the outgoing ARP packet in a flexible way. `arp-scan` gives control of all of the fields in the ARP packet, the fields in the Ethernet frame header and any padding data after the ARP packet.
-* Decode and display any returned packets. `arp-scan` will decode and display any received ARP packets and lookup the vendor using the MAC address.
+* Construct the outgoing ARP packet in a flexible way. *arp-scan* gives control of all of the fields in the ARP packet, the fields in the Ethernet frame header and any padding data after the ARP packet.
+* Decode and display any returned packets. *arp-scan* will decode and display any received ARP packets and lookup the vendor using the MAC address.
 * Fingerprint IP hosts using the `arp-fingerprint` tool.
 
 # Introduction to the ARP protocol
@@ -74,22 +73,22 @@ The length of the ARP protocol data is 28 bytes (224 bits).  This is less than t
 
 # Using arp-scan for system discovery
 
-arp-scan can be used to discover IP hosts on the local network.  It can discover all hosts, including those that block all IP traffic such as firewalls and systems with ingress filters.
+*arp-scan* can be used to discover IP hosts on the local network.  It can discover all hosts, including those that block all IP traffic such as firewalls and systems with ingress filters.
 
-arp-scan works on Ethernet and 802.11 wireless networks. It does not support serial links such as PPP or SLIP, because ARP is not supported on them.
+*arp-scan* works on Ethernet and 802.11 wireless networks. It does not support serial links such as PPP or SLIP, because ARP is not supported on them.
 
 # Discovering all hosts on the local network
 
 If the system you are testing from has an address on the network you wish to scan, the simplest way to scan it is with a command similar to:
 `arp-scan --interface=eth0 --localnet`.
 
-Here, `--interface=eth0` represents the interface to use for scanning, and `--localnet` makes `arp-scan` scan all possible IP addresses on the network connected to this interface, as defined by the interface IP address and netmask. You can omit the `--interface` option, in which case `arp-scan` will search the system interface list for the lowest numbered, configured up interface (excluding loopback).
+Here, `--interface=eth0` represents the interface to use for scanning, and `--localnet` makes *arp-scan* scan all possible IP addresses on the network connected to this interface, as defined by the interface IP address and netmask. You can omit the `--interface` option, in which case *arp-scan* will search the system interface list for the lowest numbered, configured up interface (excluding loopback).
 
 The network interface name depends on the operating system you are using, the network type (Ethernet, Wireless Etc), and for some operating systems on the interface card type as well.  In this document, the interface name `eth0` is used for examples except where a different network type is being discussed.
 
-All `arp-scan` options have both a long form like `--interface=eth0` and a corresponding short form like `-I eth0`.  I always use the long form in this document for clarity.
+All *arp-scan* options have both a long form like `--interface=eth0` and a corresponding short form like `-I eth0`.  I always use the long form in this document for clarity.
 
-Here is an example showing `arp-scan` being run against the local network:
+Here is an example showing *arp-scan* being run against the local network:
 
 <pre>
 $ arp-scan --interface=eth0 --localnet
@@ -133,7 +132,7 @@ Starting arp-scan 1.5.2 with 256 hosts (http://www.nta-monitor.com/tools/arp-sca
 Ending arp-scan 1.5.2: 256 hosts scanned in 1.717 seconds (149.10 hosts/sec).  33 responded
 </pre>
 
-Here `arp-scan` scans the `192.168.1.0/24` network attached to `eth0`.  It sends an ARP request for each IP address in the attached network (including the network and broadcast addresses) and for each host that responds, it displays the host's IP address, MAC address and the vendor string corresponding to the MAC address (this is generally determined by the first three bytes of the MAC address).
+Here *arp-scan* scans the `192.168.1.0/24` network attached to `eth0`.  It sends an ARP request for each IP address in the attached network (including the network and broadcast addresses) and for each host that responds, it displays the host's IP address, MAC address and the vendor string corresponding to the MAC address (this is generally determined by the first three bytes of the MAC address).
 
 Any hosts that respond to the ARP request are displayed in the format:
 
@@ -142,9 +141,9 @@ Any hosts that respond to the ARP request are displayed in the format:
 The IP address, Hardware address and vendor details are each separated by a single TAB character.
 There is always a single blank line between the last responding system and the statistics display.
 
-`arp-scan` will never report the scanning host's own IP address, because the testing system won't respond to its own ARP request.  This is generally the desired behaviour, as we are almost never interested in the details of the testing system.
+*arp-scan* will never report the scanning host's own IP address, because the testing system won't respond to its own ARP request.  This is generally the desired behaviour, as we are almost never interested in the details of the testing system.
 
-Although `arp-scan` reports the datalink type as `EN10MB`, this does not necessarily mean that it is 10Mbit Ethernet; it could by any type (10Mbit, 100Mbit, 1Gbit or 802.11a/b/g).  `EN10MB` is the name used by libpcap for all types of Ethernet.
+Although *arp-scan* reports the datalink type as `EN10MB`, this does not necessarily mean that it is 10Mbit Ethernet; it could by any type (10Mbit, 100Mbit, 1Gbit or 802.11a/b/g).  `EN10MB` is the name used by libpcap for all types of Ethernet.
 
 # Specifying a list of IP addresses
 
@@ -160,11 +159,11 @@ For the network specifications, `<network>`/`<bits>` and `<network>`:`<netmask>`
 
 It is possible to use hostnames instead of IP addresses, e.g. `arp-scan --interface=eth0 orion`.  This will lookup the IP address for `orion` with `gethostbyname()`.  It is possible to disable this, so that all arguments must be IP addresses, with the `--numeric` option.  In this case, the `inet_pton()` function is used to convert the IP address string.
 
-The `--numeric` option is useful when DNS is not working, where it can avoid long delays caused by failed DNS lookups.  If you find that `arp-scan` is taking a long time to run, this is one of the first things to try.
+The `--numeric` option is useful when DNS is not working, where it can avoid long delays caused by failed DNS lookups.  If you find that *arp-scan* is taking a long time to run, this is one of the first things to try.
 
-Don't forget that the ARP protocol only works on the local Ethernet segment, and cannot be routed. So you cannot use `arp-scan` to discover hosts behind routers with the exception of remote interfaces on some multi-homed systems, and proxy-arp responses from routers.
+Don't forget that the ARP protocol only works on the local Ethernet segment, and cannot be routed. So you cannot use *arp-scan* to discover hosts behind routers with the exception of remote interfaces on some multi-homed systems, and proxy-arp responses from routers.
 
-Here is an example showing arp-scan being run against the eight addresses in the network 192.168.1.0/29:
+Here is an example showing *arp-scan* being run against the eight addresses in the network 192.168.1.0/29:
 
 <pre>
 $ arp-scan --interface=eth0 192.168.1.0/29
@@ -182,7 +181,7 @@ Ending arp-scan 1.5.2: 8 hosts scanned in 0.885 seconds (9.04 hosts/sec).  5 res
 
 # Using an interface without an IP address
 
-You can still use arp-scan even if the interface does not have an IP address.  If you use `arp-scan` in this way, it will use the IP address of `0.0.0.0` for the `ar$sha` field in the ARP packet unless you specify the IP address to use with the `-arpsha` option.
+You can still use *arp-scan* even if the interface does not have an IP address.  If you use *arp-scan* in this way, it will use the IP address of `0.0.0.0` for the `ar$sha` field in the ARP packet unless you specify the IP address to use with the `-arpsha` option.
 
 Some operating systems will only respond to ARP requests if the IP address specified in the `ar$sha` field is plausible.  The exact rules vary between operating systems, but the most common is that the address in `ar$sha` must be within the IP network of the interface that the ARP request is received on.  This is explored further in the fingerprinting section.
 
@@ -206,7 +205,7 @@ typedef struct {
 
 One ARP packet is sent for each for each target host, with  the  target protocol address (the `ar$tpa` field) set to the IP address of this host. If a host does not respond, then the ARP packet will be re-sent once more.   The  maximum  number of retries can be changed with the `--retry` option.  Reducing the number of retries will reduce the  scanning  time at the possible risk of missing some results due to packet loss.
 
-You  can  specify the bandwidth that arp-scan will use for the outgoing ARP packets with the `--bandwidth` option.  By default, it uses  a  bandwidth  of  256000 bits per second. Increasing the bandwidth will reduce the scanning time, but setting the bandwidth too high may result in  an ARP storm which can disrupt network operation. Another way to  specify the outgoing ARP packet rate is with the `--interval` option, which is an alternative way to modify the same underlying parameter.
+You  can  specify the bandwidth that *arp-scan* will use for the outgoing ARP packets with the `--bandwidth` option.  By default, it uses  a  bandwidth  of  256000 bits per second. Increasing the bandwidth will reduce the scanning time, but setting the bandwidth too high may result in  an ARP storm which can disrupt network operation. Another way to  specify the outgoing ARP packet rate is with the `--interval` option, which is an alternative way to modify the same underlying parameter.
 
 The time in seconds to perform a single-pass scan (i.e. with `--retry=1`)  is given by:
 
@@ -218,20 +217,20 @@ With  65,536 hosts, the default bandwidth of 256,000 bits/second (which results 
 
 # Using arp-scan for system fingerprinting
 
-In addition to system discovery, you can also use ''arp-scan'' to perform various types of system fingerprinting as detailed below.  This is particually useful on Firewalls and systems employing IP ingress filtering that do not have any accessible IP network services.
+In addition to system discovery, you can also use *arp-scan* to perform various types of system fingerprinting as detailed below.  This is particually useful on Firewalls and systems employing IP ingress filtering that do not have any accessible IP network services.
 
 # MAC Vendor Decoding
 
-Unless the `--quiet` option is specified, `arp-scan` decodes the vendor details from the MAC address and displays these details in the third column, after the MAC address.  Below is an example using a Cisco router where the vendor details are `Cisco Systems, Inc.`
+Unless the `--quiet` option is specified, *arp-scan* decodes the vendor details from the MAC address and displays these details in the third column, after the MAC address.  Below is an example using a Cisco router where the vendor details are `Cisco Systems, Inc.`
 <pre>
 192.168.1.251   00:04:27:6a:5d:a1       Cisco Systems, Inc.
 </pre>
 arp-scan uses data from two files to decode the vendor details:
 
-* `ieee-oui.txt` - This the IEEE registry list, which is obtained from the IEEE website and can be updated with the `get-oui` script that is included with arp-scan. It contains the data from the MA-L, MA-M, MA-S and IAB registries.
+* `ieee-oui.txt` - This the IEEE registry list, which is obtained from the IEEE website and can be updated with the `get-oui` script that is included with *arp-scan* It contains the data from the MA-L, MA-M, MA-S and IAB registries.
 * `mac-vendor.txt` - This is a list of other MAC address / vendor mappings.  This list is manually maintained, and is much smaller than the OUI listing.
 
-When arp-scan starts up it reads the contents of all files into a hash table, and it matches the MAC addresses of any ARP replies that it receives against this hash table to decode the vendor string.
+When *arp-scan* starts up it reads the contents of all files into a hash table, and it matches the MAC addresses of any ARP replies that it receives against this hash table to decode the vendor string.
 
 The vendor details can often help to identify the device type.  In the example above, the vendor string `Cisco Systems, Inc.` suggests that the device is a Cisco.
 
@@ -239,7 +238,7 @@ The vendor details depend on the manufacturer of the network interface, which ma
 
 # Differences in responses to non-standard ARP packets
 
-Different IP stack implementations respond differently to non-standard ARP packets.  `arp-scan` includes the `arp-fingerprint` tool that uses these differences to fingerprint the implementation. `arp-fingerprint` is a Perl script, which uses `arp-scan` to send and receive the ARP packets. The table below shows the tests that `arp-fingerprint` performs:
+Different IP stack implementations respond differently to non-standard ARP packets.  *arp-scan* includes the `arp-fingerprint` tool that uses these differences to fingerprint the implementation. `arp-fingerprint` is a Perl script, which uses *arp-scan* to send and receive the ARP packets. The table below shows the tests that `arp-fingerprint` performs:
 
 | **No.** | **Description** | **arp-scan option** | **Notes** |
 |---|---|---|---|
@@ -279,7 +278,7 @@ $ arp-fingerprint -o "--interface=eth0 --numeric" 192.168.1.155
 192.168.1.155   01000111111     ScreenOS 5.0, 5.1, 5.3, 5.4
 </pre>
 
-In each of the examples above we use arp-fingerprint's `-o` option to pass the `--interface=eth0 --numeric` option string to arp-scan.  The `-o` option can be used to pass any options to arp-scan, with the two most common ones being `--interface` to specify the network interface and `--numeric` to avoid DNS lookups.
+In each of the examples above we use arp-fingerprint's `-o` option to pass the `--interface=eth0 --numeric` option string to *arp-scan*  The `-o` option can be used to pass any options to *arp-scan* with the two most common ones being `--interface` to specify the network interface and `--numeric` to avoid DNS lookups.
 
 Many of the fingerprint strings are shared by  several  operating  systems,  so  there is not always a one-to-one mapping between fingerprint strings and operating systems. Also the fact that  a  system's  fingerprint matches a certain operating system (or list of operating systems) does not necessarily mean that the system being fingerprinted  is  that operating system, although it is quite likely. This is because the list of operating systems is not exhaustive; it is just what I have  discovered  to date, and there are bound to be operating systems that are not listed.
 
@@ -290,7 +289,7 @@ Sometimes the fact that two different operating systems share a common ARP finge
 If you find a system that `arp-fingerprint` reports as `UNKNOWN`,  and  you know what operating system it is running, please report it as an issue on github  so I  can  include it in future versions. Please include the exact version of the operating system if  you  know  it,  as  fingerprints  sometimes change between versions.
 
 # Changing the destination MAC Address
-`arp-scan` sends the ARP requests to the Ethernet broadcast address `ff:ff:ff:ff:ff:ff` by default, but this can be changed with the `--destaddr` option.
+*arp-scan* sends the ARP requests to the Ethernet broadcast address `ff:ff:ff:ff:ff:ff` by default, but this can be changed with the `--destaddr` option.
 
 An interface that is not in promiscuous mode will pass Ethernet packets to the operating system if the destination address is one of:
 
@@ -300,7 +299,7 @@ An interface that is not in promiscuous mode will pass Ethernet packets to the o
 
 You can always use the target system's MAC address as the target if you know it.  This can be useful to check that a given system with known IP and MAC addresses is present on the LAN, and it has the advantage that it is quieter than using the broadcast because it won't be received by all network stations.
 
-Below is an example of using a host's unicast MAC address.  In this example, we first use `arp-scan` with the default broadcast destination to determine the host's MAC address, and then run `arp-scan` again specifying the host's MAC address as the detination.
+Below is an example of using a host's unicast MAC address.  In this example, we first use *arp-scan* with the default broadcast destination to determine the host's MAC address, and then run *arp-scan* again specifying the host's MAC address as the detination.
 
 <pre>
 $ arp-scan --interface=eth0 192.168.1.1
@@ -376,7 +375,7 @@ The diagram below shows an ARP packet within an Ethernet frame with padding to a
 
 ![Ethernet-padding](images/Ethernet-padding.png)
 
-`arp-scan` can add arbitary padding data to the outgoing ARP requests with the `--padding` option.  If the `--verbose` option is specified, then `arp-scan` will report any non-zero padding on received ARP responses.
+*arp-scan* can add arbitary padding data to the outgoing ARP requests with the `--padding` option.  If the `--verbose` option is specified, then *arp-scan* will report any non-zero padding on received ARP responses.
 
 Most implementations will pad up to the minimum frame length with zero bytes, but not all implementations do this.  Below are some examples of systems that return non-zero padding bytes:
 
@@ -407,13 +406,13 @@ I have not performed much investigation on ARP frame padding, and I suspect that
 
 # 802.2 LLC/SNAP Framing
 
-By default, arp-scan sends ARP requests using Ethernet-II Ethernet framing, which is the standard Ethernet framing for TCP/IP.  If the `--llc` `(-L)` option is specified, then arp-scan will send ARP requests using IEEE 802.2 LLC/SNAP Framing instead, as defined in RFC 1042 "Standard for the transmission of IP datagrams over IEEE 802 networks".
+By default, *arp-scan* sends ARP requests using Ethernet-II Ethernet framing, which is the standard Ethernet framing for TCP/IP.  If the `--llc` `(-L)` option is specified, then *arp-scan* will send ARP requests using IEEE 802.2 LLC/SNAP Framing instead, as defined in RFC 1042 "Standard for the transmission of IP datagrams over IEEE 802 networks".
 
 ![Ethernet-snap-frame](images/Ethernet-snap-frame.png)
 
-Irrespective of whether the `--llc` option is specified, arp-scan will always receive ARP responses in either Ethernet-II or 802.2 format, and will display `(802.2 LLC/SNAP)` to indicate an 802.2 format ARP response.
+Irrespective of whether the `--llc` option is specified, *arp-scan* will always receive ARP responses in either Ethernet-II or 802.2 format, and will display `(802.2 LLC/SNAP)` to indicate an 802.2 format ARP response.
 
-The 802.2 LLC/SNAP framing detailed in RFC 1042 is applicable to three underlying physical networks: 802.3 (Ethernet), 802.4 (Token Bus) and 802.5 (Token Ring).  However the current version of arp-scan only supports Ethernet.
+The 802.2 LLC/SNAP framing detailed in RFC 1042 is applicable to three underlying physical networks: 802.3 (Ethernet), 802.4 (Token Bus) and 802.5 (Token Ring).  However the current version of *arp-scan* only supports Ethernet.
 
 The 802.2 LLC framing is obsolete, and is almost never seen on a real world network.  But some network stacks still support it, especially routers, which need to be able to communicate with a diverse range of equipment, and operating systems with a history of use on networks using 802.2 LLC.
 
@@ -475,7 +474,7 @@ eth0:1    Link encap:Ethernet  HWaddr 00:0B:DB:1C:59:E7
 
 Systems with multiple interfaces often (but not always) have MAC addresses that are very close together.  This is because the interface cards in a batch typically have sequential addresses.  When a system is built, the interface cards are typically all sourced from the same batch.  Also, multi-port network cards invariably have sequential MAC addresses for the individual ports.
 
-Here is an example taken from the arp-scan output from six different scans on different Ethernet network segments:
+Here is an example taken from the *arp-scan* output from six different scans on different Ethernet network segments:
 
 <pre>
 192.168.4.94   00:a0:8e:33:81:f0       Nokia Internet Communications
@@ -524,7 +523,7 @@ It's normally fairly easy to spot proxy ARP replies because:
 * All responses use the same Ethernet MAC address
 * The MAC address belongs to a router device
 
-Because proxy ARP is enabled by default on some routers, you can use `arp-scan` to determine the IP networks behind these routers.  This can be a useful network mapping technique, especially when the router blocks ping and traceroute traffic.
+Because proxy ARP is enabled by default on some routers, you can use *arp-scan* to determine the IP networks behind these routers.  This can be a useful network mapping technique, especially when the router blocks ping and traceroute traffic.
 
 ## Load balancing protocol MAC Addresses
 
@@ -544,9 +543,9 @@ Here are the entries for these protocols from `mac-vendor.txt`:
 00000C07AC      HSRP (last octet is group number)
 </pre>
 
-When `arp-scan` displays MAC addresses associated with these protocols, you can determine additional information from the MAC address.  For VRRP you can determine the VRID (Virtual Router IDentifier) from the last octet, and for WLBS you can determine the IP address from the last four octets.
+When *arp-scan* displays MAC addresses associated with these protocols, you can determine additional information from the MAC address.  For VRRP you can determine the VRID (Virtual Router IDentifier) from the last octet, and for WLBS you can determine the IP address from the last four octets.
 
-Here are some examples of arp-scan output for VRRP IP addresses:
+Here are some examples of *arp-scan* output for VRRP IP addresses:
 
 <pre>
 192.168.6.20   00:00:5e:00:01:65       VRRP (last octet is VRID)
@@ -566,15 +565,15 @@ However, Linux also replies if the IP address in `ar$spa` is routed through the 
 
 ## 802.11 wireless networks
 
-`arp-scan` works on 802.11 wireless (wifi) networks in exactly the same way as it does on conventional Ethernet networks, because wireless networks use the same Ethernet data-link protocol as normal Ethernet.
+*arp-scan* works on 802.11 wireless (wifi) networks in exactly the same way as it does on conventional Ethernet networks, because wireless networks use the same Ethernet data-link protocol as normal Ethernet.
 
-The main differences when running `arp-scan` on wireless networks are:
+The main differences when running *arp-scan* on wireless networks are:
 
 * You need to associate with the network before you can start scanning.
-* Wireless networks use MAC address filtering much more than wired networks do, so you might find that your MAC address is blocked.  `arp-scan` lets you change the source MAC address in the Ethernet header with the `--srcaddr` option, and this is sometimes useful in these situations.
+* Wireless networks use MAC address filtering much more than wired networks do, so you might find that your MAC address is blocked.  *arp-scan* lets you change the source MAC address in the Ethernet header with the `--srcaddr` option, and this is sometimes useful in these situations.
 * Hosts on wireless networks are more transient than those on wired networks, so it's often worth scanning a few times with a time gap between scans.
 
-Below is an example of `arp-scan` being used on an 802.11g wireless network.  In this example we are scanning from a Linux laptop with a Proxim 802.11g card that is associated with a Linksys WRT54G access point.
+Below is an example of *arp-scan* being used on an 802.11g wireless network.  In this example we are scanning from a Linux laptop with a Proxim 802.11g card that is associated with a Linksys WRT54G access point.
 
 <pre>
 $ iwconfig ath0
@@ -622,7 +621,7 @@ interface Ethernet0
  ip address 192.168.1.254 255.255.255.240
 </pre>
 
-The arp-scan runs below show that the router will only respond when the address in the `ar$spa` field is within the connected IP network of the interface, including the network and broadcast addresses.  In this example the IP network is 192.168.1.240/28, so the IP addresses within the network are 192.168.1.240 - 192.168.1.255 inclusive.
+The *arp-scan* runs below show that the router will only respond when the address in the `ar$spa` field is within the connected IP network of the interface, including the network and broadcast addresses.  In this example the IP network is 192.168.1.240/28, so the IP addresses within the network are 192.168.1.240 - 192.168.1.255 inclusive.
 
 <pre>
 $ arp-scan --interface=eth0 --arpspa=192.168.1.239 192.168.1.254
@@ -664,7 +663,7 @@ Ending arp-scan 1.5.2: 1 hosts scanned in 0.863 seconds (1.16 hosts/sec).  0 res
 
 ## Discovering other interface addresses
 
-Some systems will respond to ARP requests for any interface, not only the interface that the request was received on.  For these systems we can use arp-scan to discover the IP addresses of any other interfaces they may have.
+Some systems will respond to ARP requests for any interface, not only the interface that the request was received on.  For these systems we can use *arp-scan* to discover the IP addresses of any other interfaces they may have.
 
 The ARP response from such systems will always use the MAC address of the local interface, not the remote one.  This is a type of [proxy arp](http://en.wikipedia.org/wiki/Proxy_arp) that allows a host to reach any of the interface addresses of systems connected 
 to the same network without requiring an IP route entry.
@@ -768,7 +767,7 @@ Starting arp-scan 1.5.2 with 1 hosts (http://www.nta-monitor.com/tools/arp-scan/
 
 ## Debugging with `--verbose`
 
-If you specify the `--verbose` option `arp-scan` will display additional debugging output, which can be useful in some circumstances.  Here is an example:
+If you specify the `--verbose` option *arp-scan* will display additional debugging output, which can be useful in some circumstances.  Here is an example:
 <pre>
 $ arp-scan --interface=eth0 --verbose 192.168.1.0/29
 Interface: eth0, datalink type: EN10MB (Ethernet)
@@ -790,7 +789,7 @@ Starting arp-scan 1.5.2 with 8 hosts (http://www.nta-monitor.com/tools/arp-scan/
 Ending arp-scan 1.5.2: 8 hosts scanned in 0.895 seconds (8.94 hosts/sec).  5 responded
 </pre>
 
-We can see that specifying the `--verbose` option has added the following additional items of information to the arp-scan output:
+We can see that specifying the `--verbose` option has added the following additional items of information to the *arp-scan* output:
 
 * The filter string use by `libpcap` to capture ARP responses: `pcap filter string: "arp and ether dst 00:02:b3:bb:5c:11"`
 * The number of vendor string entries loaded from the OUI, IAB and MAC/Vendor files, and the locations of these files.
@@ -803,9 +802,9 @@ Specifying the `--vlan` (`-Q`) option causes an 802.1Q header containing the spe
 
 ![Ethernet-8021q-frame](images/Ethernet-8021q-frame.png)
 
-Irrespective of whether the `--vlan` option was specified, arp-scan will always receive ARP replies either with or without an 802.1Q header, and will display `(802.1Q VLAN=<n>)` to indicate a response containing a 802.1Q header and show the VLAN number.
+Irrespective of whether the `--vlan` option was specified, *arp-scan* will always receive ARP replies either with or without an 802.1Q header, and will display `(802.1Q VLAN=<n>)` to indicate a response containing a 802.1Q header and show the VLAN number.
 
-If the system running arp-scan is on a switch trunk port, then the `--vlan` option can be used to scan systems in any VLAN.
+If the system running *arp-scan* is on a switch trunk port, then the `--vlan` option can be used to scan systems in any VLAN.
 
 ## Writing responses to a PCAP Savefile
 
@@ -830,13 +829,13 @@ reading from file arp-pcap, link-type EN10MB (Ethernet)
 
 # Unusual Behaviour
 
-Here is a list of strange behaviour that I've noticed while using `arp-scan`.
+Here is a list of strange behaviour that I've noticed while using *arp-scan*.
 
 ## Duplicate ARP replies
 
-Some systems have been observed to send multiple ARP responses to a single ARP request.  `arp-scan` flags these duplicate responses as `DUP: n` in the output, where `n` is the number of times we've seen this reply.
+Some systems have been observed to send multiple ARP responses to a single ARP request.  *arp-scan* flags these duplicate responses as `DUP: n` in the output, where `n` is the number of times we've seen this reply.
 
-Here is an example from an arp-scan against a Class-C network.  The `-N` option is the short form of `--nodns`, which prevents any DNS lookups; and `-r 1` is the short form for `--retry=1`, which ensures that only one ARP request is sent.
+Here is an example from an *arp-scan* against a Class-C network.  The `-N` option is the short form of `--nodns`, which prevents any DNS lookups; and `-r 1` is the short form for `--retry=1`, which ensures that only one ARP request is sent.
 <pre>
 % arp-scan -N -r 1 -s 192.168.1.40 192.168.1.0/24
 Interface: eth0, datalink type: EN10MB (Ethernet)
@@ -875,13 +874,13 @@ The data used to decode the vendor string from the Ethernet MAC address is kept 
 * ieee-iab.txt - IEEE IAB data
 * mac-vendor.txt - Manual ARP/Vendor mappings
 
-The first two of these are generated from the data on the IEEE website; the last one is manually maintained by the arp-scan author.
+The first two of these are generated from the data on the IEEE website; the last one is manually maintained by the *arp-scan* author.
 
-Each new release of arp-scan will contain updated versions of all three files.  However you can also update them yourself between releases, and it is suggested that you update from time to time to ensure that the data is up to date.
+Each new release of *arp-scan* will contain updated versions of all three files.  However you can also update them yourself between releases, and it is suggested that you update from time to time to ensure that the data is up to date.
 
-You can update the file using the Perl script `get-oui`, which is included in the `arp-scan` distribution.
+You can update the file using the Perl script `get-oui`, which is included in the *arp-scan* distribution.
 
-To use these scripts, first change directory to the place where these files are stored.  The exact location depends on what was selected when arp-scan was configured, but it is generally `/usr/local/share/arp-scan` or `/usr/share/arp-scan`.  Ensure that you have write access in this directory (which normally means that you'll need to be root).
+To use these scripts, first change directory to the place where these files are stored.  The exact location depends on what was selected when *arp-scan* was configured, but it is generally `/usr/local/share/arp-scan` or `/usr/share/arp-scan`.  Ensure that you have write access in this directory (which normally means that you'll need to be root).
 
 Then run the two scripts.  If you specify the `-v` (verbose) option, then they will display progress messages.  The scripts will rename any existing ieee-oui.txt file to .bak.
 
