@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
+
 <svg
-   xmlns:dc="http://purl.org/dc/elements/1.1/"
-   xmlns:cc="http://web.resource.org/cc/"
-   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:svg="http://www.w3.org/2000/svg"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:xlink="http://www.w3.org/1999/xlink"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   width="1052.3622"
-   height="744.09448"
+   width="920"
+   height="120"
    id="svg5007"
    sodipodi:version="0.32"
-   inkscape:version="0.45"
+   inkscape:version="1.2.2 (732a01da63, 2022-12-09)"
    version="1.0"
    sodipodi:docname="arp-frame.svg"
    inkscape:output_extension="org.inkscape.output.svg.inkscape"
-   sodipodi:docbase="C:\Documents and Settings\roy\My Documents\My Pictures\wiki_images"
    inkscape:export-filename="C:\Documents and Settings\roy\My Documents\My Pictures\wiki_images\arp-frame.png"
    inkscape:export-xdpi="90"
    inkscape:export-ydpi="90"
-   sodipodi:modified="TRUE">
+   sodipodi:modified="TRUE"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
   <defs
      id="defs5009">
     <linearGradient
@@ -47,7 +47,7 @@
        id="linearGradient5487"
        xlink:href="#linearGradient5461"
        gradientUnits="userSpaceOnUse"
-       gradientTransform="matrix(4.978501e-2,0,0,2.370301,-949.9594,-884.6194)" />
+       gradientTransform="matrix(0.04978501,0,0,2.370301,-949.9594,-884.6194)" />
     <linearGradient
        id="linearGradient13249">
       <stop
@@ -120,8 +120,8 @@
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
      inkscape:zoom="1.0375027"
-     inkscape:cx="506.75261"
-     inkscape:cy="409.58875"
+     inkscape:cx="497.3481"
+     inkscape:cy="155.18032"
      inkscape:document-units="px"
      inkscape:current-layer="layer1"
      width="1052.3622px"
@@ -129,8 +129,13 @@
      showgrid="true"
      inkscape:window-width="1280"
      inkscape:window-height="968"
-     inkscape:window-x="-4"
-     inkscape:window-y="-4" />
+     inkscape:window-x="1692"
+     inkscape:window-y="994"
+     inkscape:showpageshadow="2"
+     inkscape:pagecheckerboard="false"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:window-maximized="0"
+     showborder="false" />
   <metadata
      id="metadata5012">
     <rdf:RDF>
@@ -145,9 +150,10 @@
   <g
      inkscape:label="Layer 1"
      inkscape:groupmode="layer"
-     id="layer1">
+     id="layer1"
+     transform="translate(-9.9999992,-254.09448)">
     <rect
-       style="fill:url(#linearGradient6497);fill-opacity:1.0;fill-rule:evenodd;stroke:#000000;stroke-width:1.04268932;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="fill:url(#linearGradient6497);fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.04269;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        id="rect5520"
        width="918.95734"
        height="118.95731"
@@ -155,14 +161,13 @@
        y="254.61583"
        ry="16.31736" />
     <text
-       sodipodi:linespacing="100%"
        xml:space="preserve"
        id="text5204"
-       style="font-size:14px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:14px;line-height:0%;font-family:Arial;text-align:center;writing-mode:lr-tb;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        y="363.90698"
        x="467.55469"><tspan
          id="tspan5206"
-         style="font-size:16px;font-weight:bold"
+         style="font-weight:bold;font-size:16px"
          y="363.90698"
          x="467.55469">Ethernet Frame</tspan><tspan
          id="tspan5208"
@@ -170,16 +175,17 @@
          x="467.55469" /></text>
     <text
        xml:space="preserve"
-       style="font-size:12px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       style="font-style:normal;font-weight:normal;line-height:0%;font-family:'Bitstream Vera Sans';fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="132.04787"
        y="444.33621"
        id="text4033"><tspan
          sodipodi:role="line"
          id="tspan4035"
          x="132.04787"
-         y="444.33621"></tspan></text>
+         y="444.33621"
+         style="font-size:12px;line-height:1.25"> </tspan></text>
     <rect
-       style="fill:url(#linearGradient12391);fill-opacity:1.0;fill-rule:evenodd;stroke:#000000;stroke-width:0.98805368;stroke-opacity:1"
+       style="fill:url(#linearGradient12391);fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.988054;stroke-opacity:1"
        id="rect4429"
        width="289.01193"
        height="69.011948"
@@ -192,7 +198,7 @@
          transform="matrix(0.9954752,0,0,0.9836511,21.042544,-152.40938)"
          id="g4051">
         <rect
-           style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.61604673;stroke-opacity:1"
+           style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.616047;stroke-opacity:1"
            id="rect4031"
            width="109.88394"
            height="29.883966"
@@ -200,24 +206,26 @@
            y="433.9025" />
         <text
            xml:space="preserve"
-           style="font-size:12px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           style="font-style:normal;font-weight:normal;line-height:0%;font-family:Arial;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
            x="129.46094"
            y="458.448"
            id="text4045"><tspan
              sodipodi:role="line"
              id="tspan4047"
              x="129.46094"
-             y="458.448">Source Address</tspan></text>
+             y="458.448"
+             style="font-size:12px;line-height:1.25">Source Address</tspan></text>
         <text
            xml:space="preserve"
-           style="font-size:12px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           style="font-style:normal;font-weight:normal;line-height:0%;font-family:Arial;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
            x="123.14095"
            y="446.13089"
            id="text4041"><tspan
              sodipodi:role="line"
              id="tspan4043"
              x="123.14095"
-             y="446.13089">00:C0:9F:09:B8:DB</tspan></text>
+             y="446.13089"
+             style="font-size:12px;line-height:1.25">00:C0:9F:09:B8:DB</tspan></text>
       </g>
       <g
          transform="matrix(0.9954752,0,0,0.9836511,-208.41449,-152.90121)"
@@ -228,33 +236,35 @@
            height="29.883966"
            width="109.88394"
            id="rect4060"
-           style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.61604673;stroke-opacity:1" />
+           style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.616047;stroke-opacity:1" />
         <text
            id="text4062"
            y="458.948"
            x="240.96121"
-           style="font-size:12px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           style="font-style:normal;font-weight:normal;line-height:0%;font-family:Arial;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
            xml:space="preserve"><tspan
              y="458.948"
              x="240.96121"
              id="tspan4064"
-             sodipodi:role="line">Destination Address</tspan></text>
+             sodipodi:role="line"
+             style="font-size:12px;line-height:1.25">Destination Address</tspan></text>
         <text
            id="text4066"
            y="446.63089"
            x="242.04062"
-           style="font-size:12px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           style="font-style:normal;font-weight:normal;line-height:0%;font-family:Arial;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
            xml:space="preserve"><tspan
              y="446.63089"
              x="242.04062"
              id="tspan4068"
-             sodipodi:role="line">FF:FF:FF:FF:FF:FF</tspan></text>
+             sodipodi:role="line"
+             style="font-size:12px;line-height:1.25">FF:FF:FF:FF:FF:FF</tspan></text>
       </g>
       <g
          transform="matrix(0.9090909,0,0,1,-104.52338,-89.976848)"
          id="g4092">
         <rect
-           style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.99446845;stroke-opacity:1"
+           style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.994468;stroke-opacity:1"
            id="rect4090"
            width="54.005531"
            height="29.005531"
@@ -262,44 +272,45 @@
            y="364.59171" />
         <text
            xml:space="preserve"
-           style="font-size:12.58570671px;font-style:normal;font-weight:normal;text-align:start;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           style="font-style:normal;font-weight:normal;line-height:0%;font-family:Arial;text-align:start;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
            x="403.43793"
            y="376.21899"
            id="text4082"><tspan
              sodipodi:role="line"
              id="tspan4084"
              x="403.43793"
-             y="376.21899">0806</tspan></text>
+             y="376.21899"
+             style="font-size:12.5857px;line-height:1.25">0806</tspan></text>
         <text
            xml:space="preserve"
-           style="font-size:12.58570671px;font-style:normal;font-weight:normal;text-align:start;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           style="font-style:normal;font-weight:normal;line-height:0%;font-family:Arial;text-align:start;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
            x="403.80859"
            y="389.18408"
            id="text4086"><tspan
              sodipodi:role="line"
              id="tspan4088"
              x="403.80859"
-             y="389.18408">Type</tspan></text>
+             y="389.18408"
+             style="font-size:12.5857px;line-height:1.25">Type</tspan></text>
       </g>
     </g>
     <text
-       sodipodi:linespacing="100%"
        xml:space="preserve"
        id="text4411"
-       style="font-size:14px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:14px;line-height:0%;font-family:Arial;text-align:center;writing-mode:lr-tb;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        y="325.74292"
        x="162.19531"><tspan
          id="tspan4413"
-         style="font-size:16px;font-weight:bold"
+         style="font-weight:bold;font-size:16px"
          y="325.74292"
          x="162.19531">MAC Header</tspan><tspan
          id="tspan4415"
-         style="font-size:14px;font-weight:normal"
+         style="font-weight:normal;font-size:14px"
          y="340.16837"
          x="162.19531" /></text>
     <rect
        ry="9.6385298"
-       style="fill:url(#linearGradient13425);fill-opacity:1.0;fill-rule:evenodd;stroke:#000000;stroke-width:0.9834314;stroke-opacity:1"
+       style="fill:url(#linearGradient13425);fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.983431;stroke-opacity:1"
        id="rect4434"
        width="599.0166"
        height="69.016571"
@@ -307,12 +318,12 @@
        y="264.58621" />
     <g
        id="g4373"
-       transform="translate(9.999953,-4.9881807e-3)">
+       transform="translate(9.999953,-0.00498818)">
       <g
          transform="translate(319.99999,-180.00001)"
          id="g4116">
         <rect
-           style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.60960627;stroke-opacity:1"
+           style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.609606;stroke-opacity:1"
            id="rect4101"
            width="109.38674"
            height="29.395397"
@@ -320,7 +331,7 @@
            y="454.39429" />
         <text
            xml:space="preserve"
-           style="font-size:11.87454605px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           style="font-style:normal;font-weight:normal;line-height:0%;font-family:Arial;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
            x="435.04541"
            y="481.40607"
            id="text4103"
@@ -328,10 +339,11 @@
              sodipodi:role="line"
              id="tspan4105"
              x="435.04541"
-             y="481.40607">ar$tha</tspan></text>
+             y="481.40607"
+             style="font-size:11.8745px;line-height:1.25">ar$tha</tspan></text>
         <text
            xml:space="preserve"
-           style="font-size:11.87454605px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           style="font-style:normal;font-weight:normal;line-height:0%;font-family:Arial;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
            x="405.09973"
            y="469.21771"
            id="text4107"
@@ -339,7 +351,8 @@
              sodipodi:role="line"
              id="tspan4109"
              x="405.09973"
-             y="469.21771">00:00:00:00:00:00</tspan></text>
+             y="469.21771"
+             style="font-size:11.8745px;line-height:1.25">00:00:00:00:00:00</tspan></text>
       </g>
       <g
          transform="translate(9.9999936,-180.00001)"
@@ -350,29 +363,31 @@
            height="29.395397"
            width="109.38674"
            id="rect4125"
-           style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.60960627;stroke-opacity:1" />
+           style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.609606;stroke-opacity:1" />
         <text
            id="text4127"
            y="481.40607"
            x="572.18567"
-           style="font-size:11.87454605px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           style="font-style:normal;font-weight:normal;line-height:0%;font-family:Arial;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
            xml:space="preserve"
            transform="scale(1.0059924,0.9940433)"><tspan
              y="481.40607"
              x="572.18567"
              id="tspan4129"
-             sodipodi:role="line">ar$sha</tspan></text>
+             sodipodi:role="line"
+             style="font-size:11.8745px;line-height:1.25">ar$sha</tspan></text>
         <text
            id="text4131"
            y="469.21771"
            x="540.38446"
-           style="font-size:11.87454605px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           style="font-style:normal;font-weight:normal;line-height:0%;font-family:Arial;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
            xml:space="preserve"
            transform="scale(1.0059924,0.9940433)"><tspan
              y="469.21771"
              x="540.38446"
              id="tspan4133"
-             sodipodi:role="line">00:C0:9F:09:B8:DB</tspan></text>
+             sodipodi:role="line"
+             style="font-size:11.8745px;line-height:1.25">00:C0:9F:09:B8:DB</tspan></text>
       </g>
       <g
          transform="matrix(0.9090909,0,0,1,-93.614286,-269.97688)"
@@ -383,33 +398,35 @@
            height="29.005531"
            width="54.005531"
            id="rect4149"
-           style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.99446845;stroke-opacity:1" />
+           style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.994468;stroke-opacity:1" />
         <text
            id="text4151"
            y="556.21899"
            x="468.43793"
-           style="font-size:12.58570671px;font-style:normal;font-weight:normal;text-align:start;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           style="font-style:normal;font-weight:normal;line-height:0%;font-family:Arial;text-align:start;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
            xml:space="preserve"><tspan
              y="556.21899"
              x="468.43793"
              id="tspan4153"
-             sodipodi:role="line">0001</tspan></text>
+             sodipodi:role="line"
+             style="font-size:12.5857px;line-height:1.25">0001</tspan></text>
         <text
            id="text4155"
            y="569.18408"
            x="464.6084"
-           style="font-size:12.58570671px;font-style:normal;font-weight:normal;text-align:start;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           style="font-style:normal;font-weight:normal;line-height:0%;font-family:Arial;text-align:start;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
            xml:space="preserve"><tspan
              y="569.18408"
              x="464.6084"
              id="tspan4157"
-             sodipodi:role="line">ar$hrd</tspan></text>
+             sodipodi:role="line"
+             style="font-size:12.5857px;line-height:1.25">ar$hrd</tspan></text>
       </g>
       <g
          transform="matrix(0.9090909,0,0,1,-139.06886,-289.97688)"
          id="g4188">
         <rect
-           style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.99446845;stroke-opacity:1"
+           style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.994468;stroke-opacity:1"
            id="rect4173"
            width="54.005531"
            height="29.005531"
@@ -417,30 +434,32 @@
            y="564.59174" />
         <text
            xml:space="preserve"
-           style="font-size:12.58570671px;font-style:normal;font-weight:normal;text-align:start;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           style="font-style:normal;font-weight:normal;line-height:0%;font-family:Arial;text-align:start;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
            x="573.43793"
            y="576.21899"
            id="text4175"><tspan
              sodipodi:role="line"
              id="tspan4177"
              x="573.43793"
-             y="576.21899">0800</tspan></text>
+             y="576.21899"
+             style="font-size:12.5857px;line-height:1.25">0800</tspan></text>
         <text
            xml:space="preserve"
-           style="font-size:12.58570671px;font-style:normal;font-weight:normal;text-align:start;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           style="font-style:normal;font-weight:normal;line-height:0%;font-family:Arial;text-align:start;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
            x="569.6084"
            y="589.18408"
            id="text4179"><tspan
              sodipodi:role="line"
              id="tspan4181"
              x="569.6084"
-             y="589.18408">ar$pro</tspan></text>
+             y="589.18408"
+             style="font-size:12.5857px;line-height:1.25">ar$pro</tspan></text>
       </g>
       <g
          transform="translate(220.00001,-309.99502)"
          id="g4231">
         <rect
-           style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.45099613;stroke-opacity:1"
+           style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.450996;stroke-opacity:1"
            id="rect4216"
            width="59.548996"
            height="29.554007"
@@ -449,25 +468,27 @@
         <text
            transform="scale(1.0059924,0.9940433)"
            xml:space="preserve"
-           style="font-size:11.87454605px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           style="font-style:normal;font-weight:normal;line-height:0%;font-family:Arial;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
            x="450.11713"
            y="612.18506"
            id="text4218"><tspan
              sodipodi:role="line"
              id="tspan4220"
              x="450.11713"
-             y="612.18506">ar$spa</tspan></text>
+             y="612.18506"
+             style="font-size:11.8745px;line-height:1.25">ar$spa</tspan></text>
         <text
            transform="scale(1.0059924,0.9940433)"
            xml:space="preserve"
-           style="font-size:11.87454605px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           style="font-style:normal;font-weight:normal;line-height:0%;font-family:Arial;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
            x="445.95001"
            y="599.9967"
            id="text4222"><tspan
              sodipodi:role="line"
              id="tspan4224"
              x="445.95001"
-             y="599.9967">10.0.0.1</tspan></text>
+             y="599.9967"
+             style="font-size:11.8745px;line-height:1.25">10.0.0.1</tspan></text>
       </g>
       <g
          transform="translate(260.00004,-319.99502)"
@@ -478,29 +499,31 @@
            height="29.554007"
            width="59.548996"
            id="rect4240"
-           style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.45099613;stroke-opacity:1" />
+           style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.450996;stroke-opacity:1" />
         <text
            id="text4242"
            y="622.24493"
            x="579.34277"
-           style="font-size:11.87454605px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           style="font-style:normal;font-weight:normal;line-height:0%;font-family:Arial;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
            xml:space="preserve"
            transform="scale(1.0059924,0.9940433)"><tspan
              y="622.24493"
              x="579.34277"
              id="tspan4244"
-             sodipodi:role="line">ar$tpa</tspan></text>
+             sodipodi:role="line"
+             style="font-size:11.8745px;line-height:1.25">ar$tpa</tspan></text>
         <text
            id="text4246"
            y="610.05658"
            x="575.17566"
-           style="font-size:11.87454605px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           style="font-style:normal;font-weight:normal;line-height:0%;font-family:Arial;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
            xml:space="preserve"
            transform="scale(1.0059924,0.9940433)"><tspan
              y="610.05658"
              x="575.17566"
              id="tspan4248"
-             sodipodi:role="line">10.0.0.2</tspan></text>
+             sodipodi:role="line"
+             style="font-size:11.8745px;line-height:1.25">10.0.0.2</tspan></text>
       </g>
       <g
          transform="matrix(0.8888888,0,0,1,-77.753477,-289.97428)"
@@ -511,33 +534,35 @@
            height="29.09989"
            width="44.099892"
            id="rect4264"
-           style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.90011066;stroke-opacity:1" />
+           style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.900111;stroke-opacity:1" />
         <text
            id="text4266"
            y="576.21899"
            x="574.33795"
-           style="font-size:12.72792244px;font-style:normal;font-weight:normal;text-align:start;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           style="font-style:normal;font-weight:normal;line-height:0%;font-family:Arial;text-align:start;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
            xml:space="preserve"><tspan
              y="576.21899"
              x="574.33795"
              id="tspan4268"
-             sodipodi:role="line">06</tspan></text>
+             sodipodi:role="line"
+             style="font-size:12.7279px;line-height:1.25">06</tspan></text>
         <text
            id="text4270"
            y="589.67535"
            x="565.6333"
-           style="font-size:12.72792244px;font-style:normal;font-weight:normal;text-align:start;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           style="font-style:normal;font-weight:normal;line-height:0%;font-family:Arial;text-align:start;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
            xml:space="preserve"><tspan
              y="589.67535"
              x="565.6333"
              id="tspan4272"
-             sodipodi:role="line">ar$hln</tspan></text>
+             sodipodi:role="line"
+             style="font-size:12.7279px;line-height:1.25">ar$hln</tspan></text>
       </g>
       <g
          transform="translate(130.00002,-139.99998)"
          id="g4346">
         <rect
-           style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.8488512;stroke-opacity:1"
+           style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.848851;stroke-opacity:1"
            id="rect4283"
            width="39.15115"
            height="29.15115"
@@ -545,24 +570,26 @@
            y="414.51889" />
         <text
            xml:space="preserve"
-           style="font-size:12px;font-style:normal;font-weight:normal;text-align:start;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           style="font-style:normal;font-weight:normal;line-height:0%;font-family:Arial;text-align:start;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
            x="341.53796"
            y="426.21896"
            id="text4285"><tspan
              sodipodi:role="line"
              id="tspan4287"
              x="341.53796"
-             y="426.21896">04</tspan></text>
+             y="426.21896"
+             style="font-size:12px;line-height:1.25">04</tspan></text>
         <text
            xml:space="preserve"
-           style="font-size:12px;font-style:normal;font-weight:normal;text-align:start;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           style="font-style:normal;font-weight:normal;line-height:0%;font-family:Arial;text-align:start;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
            x="333.63339"
            y="439.67532"
            id="text4289"><tspan
              sodipodi:role="line"
              id="tspan4291"
              x="333.63339"
-             y="439.67532">ar$pln</tspan></text>
+             y="439.67532"
+             style="font-size:12px;line-height:1.25">ar$pln</tspan></text>
       </g>
       <g
          transform="matrix(0.9090909,0,0,1,22.705198,-340.02316)"
@@ -573,35 +600,36 @@
            height="29.005531"
            width="54.005531"
            id="rect4307"
-           style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.99446845;stroke-opacity:1" />
+           style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0.994468;stroke-opacity:1" />
         <text
            id="text4309"
            y="626.21899"
            x="538.43793"
-           style="font-size:12.58570671px;font-style:normal;font-weight:normal;text-align:start;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           style="font-style:normal;font-weight:normal;line-height:0%;font-family:Arial;text-align:start;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
            xml:space="preserve"><tspan
              y="626.21899"
              x="538.43793"
              id="tspan4311"
-             sodipodi:role="line">0001</tspan></text>
+             sodipodi:role="line"
+             style="font-size:12.5857px;line-height:1.25">0001</tspan></text>
         <text
            id="text4313"
            y="639.18408"
            x="534.6084"
-           style="font-size:12.58570671px;font-style:normal;font-weight:normal;text-align:start;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           style="font-style:normal;font-weight:normal;line-height:0%;font-family:Arial;text-align:start;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
            xml:space="preserve"><tspan
              y="639.18408"
              x="534.6084"
              id="tspan4315"
-             sodipodi:role="line">ar$op</tspan></text>
+             sodipodi:role="line"
+             style="font-size:12.5857px;line-height:1.25">ar$op</tspan></text>
       </g>
     </g>
     <text
        x="606.01556"
        y="325.54764"
-       style="font-size:16px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:16px;line-height:0%;font-family:Arial;text-align:center;writing-mode:lr-tb;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        id="text4436"
-       xml:space="preserve"
-       sodipodi:linespacing="100%">ARP Packet Data</text>
+       xml:space="preserve">ARP Packet Data</text>
   </g>
 </svg>
