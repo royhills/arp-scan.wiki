@@ -373,7 +373,7 @@ ARP packets are only 28 bytes long, which is shorter than the minimum Ethernet f
 
 The diagram below shows an ARP packet within an Ethernet frame with padding to achieve the minimum Ethernet frame size.
 
-![Ethernet-padding](images/Ethernet-padding.png)
+![Ethernet-padding](images/ethernet-padding.svg)
 
 *arp-scan* can add arbitary padding data to the outgoing ARP requests with the `--padding` option.  If the `--verbose` option is specified, then *arp-scan* will report any non-zero padding on received ARP responses.
 
