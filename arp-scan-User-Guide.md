@@ -408,7 +408,7 @@ I have not performed much investigation on ARP frame padding, and I suspect that
 
 By default, *arp-scan* sends ARP requests using Ethernet-II Ethernet framing, which is the standard Ethernet framing for TCP/IP.  If the `--llc` `(-L)` option is specified, then *arp-scan* will send ARP requests using IEEE 802.2 LLC/SNAP Framing instead, as defined in RFC 1042 "Standard for the transmission of IP datagrams over IEEE 802 networks".
 
-![Ethernet-snap-frame](images/Ethernet-snap-frame.png)
+![Ethernet-snap-frame](images/ethernet-snap-frame.svg)
 
 Irrespective of whether the `--llc` option is specified, *arp-scan* will always receive ARP responses in either Ethernet-II or 802.2 format, and will display `(802.2 LLC/SNAP)` to indicate an 802.2 format ARP response.
 
@@ -800,7 +800,7 @@ We can see that specifying the `--verbose` option has added the following additi
 
 Specifying the `--vlan` (`-Q`) option causes an 802.1Q header containing the specified VLAN number to be added to the outgoing ARP request frames as shown in the diagram below.
 
-![Ethernet-8021q-frame](images/Ethernet-8021q-frame.png)
+![Ethernet-8021q-frame](images/ethernet-8021q-frame.svg)
 
 Irrespective of whether the `--vlan` option was specified, *arp-scan* will always receive ARP replies either with or without an 802.1Q header, and will display `(802.1Q VLAN=<n>)` to indicate a response containing a 802.1Q header and show the VLAN number.
 
