@@ -770,36 +770,40 @@ Starting arp-scan 1.5.2 with 1 hosts (http://www.nta-monitor.com/tools/arp-scan/
 
 ![Windows_xp_ip_address_conflict](images/Windows_xp_ip_address_conflict.png)
 
-## Debugging with `--verbose`
+## Debugging with *--verbose*
 
-If you specify the `--verbose` option *arp-scan* will display additional debugging output, which can be useful in some circumstances.  Here is an example:
+The `--verbose` (`-v`) option causes *arp-scan* to display additional debugging output. It can be used more than once for greater effect: `-v` turns on a few additional messages and is suitable for general use; `-vv` adds messages about sending and receiving ARP packets; and `-vvv` also displays the host list (intended for `make check` self-tests). For example:
 <pre>
-$ arp-scan --interface=eth0 --verbose 192.168.1.0/29
-Interface: eth0, datalink type: EN10MB (Ethernet)
-DEBUG: pcap filter string: "arp and ether dst 00:02:b3:bb:5c:11"
-DEBUG: Loaded 9978 IEEE OUI/Vendor entries from /usr/local/share/arp-scan/ieee-oui.txt.
-DEBUG: Loaded 1781 IEEE IAB/Vendor entries from /usr/local/share/arp-scan/ieee-iab.txt.
-DEBUG: Loaded 4 MAC/Vendor entries from /usr/local/share/arp-scan/mac-vendor.txt.
-DEBUG: pkt len=64 bytes, bandwidth=256000 bps, interval=2000 us
-Starting arp-scan 1.5.2 with 8 hosts (http://www.nta-monitor.com/tools/arp-scan/)
-192.168.1.1     00:c0:9f:09:b8:db       QUANTA COMPUTER, INC.
-192.168.1.3     00:02:b3:bb:66:98       Intel Corporation
-192.168.1.4     00:02:b3:bb:5c:09       Intel Corporation
-192.168.1.5     00:02:a5:90:c3:e6       Compaq Computer Corporation
-192.168.1.6     00:c0:9f:0b:91:d1       QUANTA COMPUTER, INC.
+$ arp-scan -v --localnet
+Interface: ens33, type: EN10MB, MAC: 00:0c:29:d3:97:e8, IPv4: 192.168.14.128
+Using 192.168.14.0:255.255.255.0 for localnet
+Starting arp-scan 1.10.1-git with 256 hosts (https://github.com/royhills/arp-scan)
+192.168.14.2    00:50:56:e4:9a:83       VMware, Inc.
+192.168.14.1    00:50:56:c0:00:08       VMware, Inc.
+192.168.14.163  00:0c:29:8d:a1:4d       VMware, Inc.
+192.168.14.254  00:50:56:e1:a0:41       VMware, Inc.
 ---     Pass 1 complete
 ---     Pass 2 complete
 
-8 packets received by filter, 0 packets dropped by kernel
-Ending arp-scan 1.5.2: 8 hosts scanned in 0.895 seconds (8.94 hosts/sec).  5 responded
+6 packets received by filter, 0 packets dropped by kernel
+Ending arp-scan 1.10.1-git: 256 hosts scanned in 2.057 seconds (124.45 hosts/sec). 4 responded
 </pre>
+<pre>
+$ arp-scan -vv 192.168.14.1
+Interface: ens33, type: EN10MB, MAC: 00:0c:29:d3:97:e8, IPv4: 192.168.14.128
+DEBUG: pcap filter string: "ether dst 00:0c:29:d3:97:e8 and (arp or (ether[14:4]=0xaaaa0300 and ether[20:2]=0x0806) or (ether[12:2]=0x8100 and ether[16:2]=0x0806) or (ether[12:2]=0x8100 and ether[18:4]=0xaaaa0300 and ether[24:2]=0x0806))"
+DEBUG: Loaded 47430 IEEE OUI/Vendor entries from ieee-oui.txt.
+DEBUG: Loaded 8 MAC/Vendor entries from mac-vendor.txt.
+DEBUG: pkt len=64 bytes, bandwidth=256000 bps, interval=2000 us
+Starting arp-scan 1.10.1-git with 1 hosts (https://github.com/royhills/arp-scan)
+---     Sending packet #1 to host 192.168.14.1 tmo 500000
+---     Received packet #1 from 192.168.14.1
+192.168.14.1    00:50:56:c0:00:08       VMware, Inc.
+---     Removing host 192.168.14.1 - Received 60 bytes
 
-We can see that specifying the `--verbose` option has added the following additional items of information to the *arp-scan* output:
-
-* The filter string use by `libpcap` to capture ARP responses: `pcap filter string: "arp and ether dst 00:02:b3:bb:5c:11"`
-* The number of vendor string entries loaded from the OUI, IAB and MAC/Vendor files, and the locations of these files.
-* The packet interval calculation for the desired output bandwidth.
-* Details of when each pass is complete.  In this example we see that all hosts have responded after the first pass, which is typical behaviour.
+5 packets received by filter, 0 packets dropped by kernel
+Ending arp-scan 1.10.1-git: 1 hosts scanned in 0.140 seconds (7.14 hosts/sec). 1 responded
+</pre>
 
 ## 802.1Q VLAN Hopping
 
