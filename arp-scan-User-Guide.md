@@ -879,24 +879,27 @@ Each new release of *arp-scan* will contain updated versions of all three files.
 
 You can update the file using the Perl script `get-oui`, which is included in the *arp-scan* distribution.
 
-To use these scripts, first change directory to the place where these files are stored.  The exact location depends on what was selected when *arp-scan* was configured, but it is generally `/usr/local/share/arp-scan` or `/usr/share/arp-scan`.  Ensure that you have write access in this directory (which normally means that you'll need to be root).
+To use this script, first change directory to the place where these files are stored.  The exact location depends on what was selected when *arp-scan* was configured, but it is generally `/usr/local/share/arp-scan` or `/usr/share/arp-scan`.  Ensure that you have write access in this directory (which normally means that you'll need to be root).
 
-Then run the two scripts.  If you specify the `-v` (verbose) option, then they will display progress messages.  The scripts will rename any existing ieee-oui.txt file to .bak.
+Then run the script.  If you specify the `-v` (verbose) option, it will display progress messages.  The script will rename any existing ieee-oui.txt file to .bak.
 
-Below is an example of these scripts being run.
+Below is an example of this script being run.
 
 <pre>
 $ get-oui -v
-Renaming ieee-oui.txt to ieee-oui.txt.bak
-Fetching OUI data from http://standards.ieee.org/regauth/oui/oui.txt
-Fetched 1612386 bytes
-Opening output file ieee-oui.txt
-10164 OUI entries written to file ieee-oui.txt
+Opening ieee-oui.txt for output
+Processing IEEE IAB registry data from https://standards-oui.ieee.org/iab/iab.csv
+        Downloaded 381510 bytes
+        4575 IAB entries written to ieee-oui.txt
+Processing IEEE MAM registry data from https://standards-oui.ieee.org/oui28/mam.csv
+        Downloaded 510751 bytes
+        4633 MAM entries written to ieee-oui.txt
+Processing IEEE OUI registry data from https://standards-oui.ieee.org/oui/oui.csv
+        Downloaded 3107922 bytes
+        33371 OUI entries written to ieee-oui.txt
+Processing IEEE OUI36 registry data from https://standards-oui.ieee.org/oui36/oui36.csv
+        Downloaded 483060 bytes
+        5308 OUI36 entries written to ieee-oui.txt
 
-$ get-iab -v
-Renaming ieee-iab.txt to ieee-iab.txt.bak
-Fetching IAB data from http://standards.ieee.org/regauth/oui/iab.txt
-Fetched 277016 bytes
-Opening output file ieee-iab.txt
-1843 IAB entries written to file ieee-iab.txt
+Total of 47887 MAC/Vendor mappings written to ieee-oui.txt
 </pre>
