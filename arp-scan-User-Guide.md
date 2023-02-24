@@ -527,20 +527,25 @@ Because proxy ARP is enabled by default on some routers, you can use *arp-scan* 
 
 ## Load balancing protocol MAC Addresses
 
-Load balancing and failover protocols including [VRRP](http://en.wikipedia.org/wiki/VRRP) (Virtual Router Redundancy Protocol), [HSRP](http://en.wikipedia.org/wiki/Hot_Standby_Routing_Protocol) (Hot Standby Routing Protocol) and [WLBS](http://en.wikipedia.org/wiki/Network_Load_Balancing_Services WLBS) (Windows NT Load Balancing Service) encode additional data within the MAC address.  There are probably other protocols that do the same thing.
+Load balancing and failover protocols including [VRRP](http://en.wikipedia.org/wiki/VRRP) (Virtual Router Redundancy Protocol), [HSRP](http://en.wikipedia.org/wiki/Hot_Standby_Routing_Protocol) (Hot Standby Routing Protocol) and [WLBS](http://en.wikipedia.org/wiki/Network_Load_Balancing_Services) (Windows NT Load Balancing Service) encode additional data within the MAC address.  There are probably other protocols that do the same thing.
 
 Here are the entries for these protocols from `mac-vendor.txt`:
 <pre>
-# From RFC 2338: 00-00-5E-00-01-{VRID}
-00005E0001      VRRP (last octet is VRID)
-
+# From RFC 5798: "IPv4 case: 00-00-5E-00-01-{VRID}"
+# OpenBSD's CARP protocol uses VRRP's IPv4 MAC addresses.
+00:00:5e:00:01  VRRP/CARP (last octet is VRID/VHID)
+# From RFC 5798: "IPv6 case: 00-00-5E-00-02-{VRID}"
+00:00:5e:00:02  IPv6 VRRP (last octet is VRID)
+</pre>
+<pre>
 # Microsoft WLBS (Windows NT Load Balancing Service)
 # http://www.microsoft.com/technet/prodtechnol/acs/reskit/acrkappb.mspx
-02BF    Microsoft WLBS (last four octets are IP address)
-
+02:bf   Microsoft WLBS (last four octets are IP address)
+</pre>
+<pre>
 # Cisco HSRP (Hot Standby Routing Protocol)
-# 00-00-0c-07-ac-XX
-00000C07AC      HSRP (last octet is group number)
+# 00-00-0c-07-ac-XX, where XX is the HSRP group number (0 to 255)
+00:00:0c:07:ac  HSRP (last octet is group number)
 </pre>
 
 When *arp-scan* displays MAC addresses associated with these protocols, you can determine additional information from the MAC address.  For VRRP you can determine the VRID (Virtual Router IDentifier) from the last octet, and for WLBS you can determine the IP address from the last four octets.
