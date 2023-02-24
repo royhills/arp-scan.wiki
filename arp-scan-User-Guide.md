@@ -1,4 +1,4 @@
-**This has been converted from the old mediawiki based *arp-scan* wiki to github wiki. It needs an update but should still be useful and mainly correct**
+**This has been converted from the old mediawiki based *arp-scan* wiki to github wiki and is in the process of being updated**
 
 # Introduction to arp-scan
 
@@ -10,66 +10,6 @@
 * Construct the outgoing ARP packet in a flexible way. *arp-scan* gives control of all of the fields in the ARP packet, the fields in the Ethernet frame header and any padding data after the ARP packet.
 * Decode and display any returned packets. *arp-scan* will decode and display any received ARP packets and lookup the vendor using the MAC address.
 * Fingerprint IP hosts using the `arp-fingerprint` tool.
-
-# Introduction to the ARP protocol
-
-ARP (Address Resolution Protocol) is a protocol that determines the link-layer (layer-2) address for a given network layer (layer-3) address.  ARP is defined in RFC 826 *An Ethernet Address Resolution Protocol*.
-
-The ARP protocol is designed to allow it to be used for any link-layer and network-layer protocols. However in practice it is only used for Ethernet (including 802.11 wireless) and IPv4, and we assume these protocols throughout this document. IPv6 uses NDP (neighbour discovery protocol) instead, which is a different protocol.
-
-ARP is a non-routable protocol, and can therefore only be used between systems on the same Ethernet network.
-
-# ARP Packet Diagram
-
-The diagram below shows an example ARP packet within an Ethernet frame:
-
-![Arp-frame](images/arp-frame.svg)
-
-The Ethernet frame contains the *MAC header* followed by the *ARP packet data*.  Both the MAC header and ARP packet data consist of a number of fields, each of which contains sample data in hexadecimal and a field name. The field names in the ARP packet data are from RFC 826. The numbers in multi-byte fields are in network byte order (big endian).
-
-In the diagram, the packet is an ARP request (`ar$op = 0001`) for the IP address `10.0.0.2` (`ar$tpa`).  It was sent from the system with MAC address `00:C0:9F:09:B8:DB` (both MAC source address and `ar$sha`) and IP address `10.0.0.1` (`ar$spa`).  The packet is sent to the all stations broadcast address `FF:FF:FF:FF:FF:FF` (MAC destination address).
-
-This packet is displayed by *tcpdump* as follows:
-
-```
-00:c0:9f:09:b8:db > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: arp who-has 10.0.0.2 tell 10.0.0.1
-```
-
-And a raw hex dump of the packet, including the Ethernet MAC header is:
-
-```
-ff ff ff ff ff ff 00 c0 9f 09 b8 db 08 06 00 01
-08 00 06 04 00 01 00 c0 9f 09 b8 db 0a 00 00 01
-00 00 00 00 00 00 0a 00 00 02  
-```
-
-The two tables below describe the fields in the Ethernet MAC header and the ARP protocol data.
-
-# MAC Header Fields
-
-| **Field Name** | **Size (Bits)** | **Function** | **Notes** |
-|---|---|---|---|
-| Dest Address | 48 | Frame destination address | By default ARP requests are sent to the broadcast address `ff:ff:ff:ff:ff:ff` |
-| Source Address | 48 | Frame source address | Default is the address of the outgoing interface |
-| Protocol Type | 16 | Ethernet protocol type | The ARP protocol type is `0806` |
-
-The length of the MAC header is 14 bytes (112 bits).
-
-# ARP Protocol Data Fields
-
-| **Field Name** | **Size (Bits)** | **Function** | **Notes** |
-|---|---|---|---|
-| ar$hrd | 16 | ARP Hardware Type | Default is `0001` (Ethernet) |
-| ar$pro | 16 | ARP Protocol Type | Default is `0800` (IPv4) |
-| ar$hln | 8 | Link Layer Hardware Address Length | Default is 6 bytes (48 bits) |
-| ar$pln | 8 | Network Protocol Address Length | Default is 4 bytes (32 bits) |
-| ar$op | 16 | ARP Opcode | `0001` for ARP Request or `0002` for ARP Reply |
-| ar$sha | 48 | Sender Hardware Address | Default is the address of the outgoing interface |
-| ar$spa | 32 | Sender Network Protocol Address | Default is the IP address of the outgoing interface |
-| ar$tha | 48 | Target Hardware Address | Default is zero for ARP requests |
-| ar$tpa | 32 | Target Network Protocol Address | For ARP requests, this is the IP address that we wish to find |
-
-The length of the ARP protocol data is 28 bytes (224 bits).  This is less than the minimum Ethernet data length of 46 bytes, so the ARP data will always be followed by at least 18 bytes of padding.
 
 # Using arp-scan for system discovery
 
@@ -184,22 +124,6 @@ Ending arp-scan 1.5.2: 8 hosts scanned in 0.885 seconds (9.04 hosts/sec).  5 res
 You can still use *arp-scan* even if the interface does not have an IP address.  If you use *arp-scan* in this way, it will use the IP address of `0.0.0.0` for the `ar$sha` field in the ARP packet unless you specify the IP address to use with the `-arpsha` option.
 
 Some operating systems will only respond to ARP requests if the IP address specified in the `ar$sha` field is plausible.  The exact rules vary between operating systems, but the most common is that the address in `ar$sha` must be within the IP network of the interface that the ARP request is received on.  This is explored further in the fingerprinting section.
-
-# Memory Usage
-
-The list of target hosts is stored in memory.  Each host in this list uses 28 bytes of memory, so scanning a Class-B network  (65,536  hosts) requires  about  1.75MB  of memory for the list, and scanning a Class-A (16,777,216 hosts) requires about 448MB.
-
-Each host entry is described by the following C structure:
-<pre>
-typedef struct {
-   unsigned timeout;            /* Timeout for this host in us */
-   struct in_addr addr;         /* Host IP address */
-   struct timeval last_send_time; /* Time when last packet sent to this addr */
-   unsigned short num_sent;     /* Number of packets sent */
-   unsigned short num_recv;     /* Number of packets received */
-   unsigned char live;          /* Set when awaiting response */
-} host_entry;
-</pre>
 
 # Timing and bandwidth usage
 
@@ -911,4 +835,80 @@ Processing IEEE OUI36 registry data from https://standards-oui.ieee.org/oui36/ou
         5308 OUI36 entries written to ieee-oui.txt
 
 Total of 47887 MAC/Vendor mappings written to ieee-oui.txt
+</pre>
+
+# Appendices
+
+## Introduction to the ARP protocol
+
+ARP (Address Resolution Protocol) is a protocol that determines the link-layer (layer-2) address for a given network layer (layer-3) address.  ARP is defined in RFC 826 *An Ethernet Address Resolution Protocol*.
+
+The ARP protocol is designed to allow it to be used for any link-layer and network-layer protocols. However in practice it is only used for Ethernet (including 802.11 wireless) and IPv4, and we assume these protocols throughout this document. IPv6 uses NDP (neighbour discovery protocol) instead, which is a different protocol.
+
+ARP is a non-routable protocol, and can therefore only be used between systems on the same Ethernet network.
+
+### ARP Packet Diagram
+
+The diagram below shows an example ARP packet within an Ethernet frame:
+
+![Arp-frame](images/arp-frame.svg)
+
+The Ethernet frame contains the *MAC header* followed by the *ARP packet data*.  Both the MAC header and ARP packet data consist of a number of fields, each of which contains sample data in hexadecimal and a field name. The field names in the ARP packet data are from RFC 826. The numbers in multi-byte fields are in network byte order (big endian).
+
+In the diagram, the packet is an ARP request (`ar$op = 0001`) for the IP address `10.0.0.2` (`ar$tpa`).  It was sent from the system with MAC address `00:C0:9F:09:B8:DB` (both MAC source address and `ar$sha`) and IP address `10.0.0.1` (`ar$spa`).  The packet is sent to the all stations broadcast address `FF:FF:FF:FF:FF:FF` (MAC destination address).
+
+This packet is displayed by *tcpdump* as follows:
+
+`00:c0:9f:09:b8:db > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: arp who-has 10.0.0.2 tell 10.0.0.1`
+
+Here is a raw hex dump of the packet, including Ethernet MAC header:
+
+```
+ff ff ff ff ff ff 00 c0 9f 09 b8 db 08 06 00 01
+08 00 06 04 00 01 00 c0 9f 09 b8 db 0a 00 00 01
+00 00 00 00 00 00 0a 00 00 02
+```
+
+The two tables below describe the fields in the Ethernet MAC header and the ARP protocol data.
+
+### MAC Header Fields
+
+| **Field Name** | **Size (Bits)** | **Function** | **Notes** |
+|---|---|---|---|
+| Dest Address | 48 | Frame destination address | By default ARP requests are sent to the broadcast address `ff:ff:ff:ff:ff:ff` |
+| Source Address | 48 | Frame source address | Default is the address of the outgoing interface |
+| Protocol Type | 16 | Ethernet protocol type | The ARP protocol type is `0806` |
+
+The length of the MAC header is 14 bytes (112 bits).
+
+### ARP Protocol Data Fields
+
+| **Field Name** | **Size (Bits)** | **Function** | **Notes** |
+|---|---|---|---|
+| ar$hrd | 16 | ARP Hardware Type | Default is `0001` (Ethernet) |
+| ar$pro | 16 | ARP Protocol Type | Default is `0800` (IPv4) |
+| ar$hln | 8 | Link Layer Hardware Address Length | Default is 6 bytes (48 bits) |
+| ar$pln | 8 | Network Protocol Address Length | Default is 4 bytes (32 bits) |
+| ar$op | 16 | ARP Opcode | `0001` for ARP Request or `0002` for ARP Reply |
+| ar$sha | 48 | Sender Hardware Address | Default is the address of the outgoing interface |
+| ar$spa | 32 | Sender Network Protocol Address | Default is the IP address of the outgoing interface |
+| ar$tha | 48 | Target Hardware Address | Default is zero for ARP requests |
+| ar$tpa | 32 | Target Network Protocol Address | For ARP requests, this is the IP address that we wish to find |
+
+The length of the ARP protocol data is 28 bytes (224 bits).  This is less than the minimum Ethernet data length of 46 bytes, so the ARP data will always be followed by at least 18 bytes of padding.
+
+## Memory Usage
+
+The list of target hosts is stored in memory.  Each host in this list uses 28 bytes of memory, so scanning a Class-B network  (65,536  hosts) requires  about  1.75MB  of memory for the list, and scanning a Class-A (16,777,216 hosts) requires about 448MB.
+
+Each host entry is described by the following C structure:
+<pre>
+typedef struct {
+   unsigned timeout;            /* Timeout for this host in us */
+   struct in_addr addr;         /* Host IP address */
+   struct timeval last_send_time; /* Time when last packet sent to this addr */
+   unsigned short num_sent;     /* Number of packets sent */
+   unsigned short num_recv;     /* Number of packets received */
+   unsigned char live;          /* Set when awaiting response */
+} host_entry;
 </pre>
