@@ -25,11 +25,11 @@ The diagram below shows an example ARP packet within an Ethernet frame:
 
 ![Arp-frame](images/arp-frame.svg)
 
-The Ethernet frame contains the `MAC header` followed by the `ARP packet data`.  Both the MAC header and ARP packet data consist of a number of fields, each of which contains sample data in hexadecimal and a field name. The field names in the ARP packet data are from RFC 826. The numbers in multi-byte fields are in network byte order (big endian).
+The Ethernet frame contains the *MAC header* followed by the *ARP packet data*.  Both the MAC header and ARP packet data consist of a number of fields, each of which contains sample data in hexadecimal and a field name. The field names in the ARP packet data are from RFC 826. The numbers in multi-byte fields are in network byte order (big endian).
 
 In the diagram, the packet is an ARP request (`ar$op = 0001`) for the IP address `10.0.0.2` (`ar$tpa`).  It was sent from the system with MAC address `00:C0:9F:09:B8:DB` (both MAC source address and `ar$sha`) and IP address `10.0.0.1` (`ar$spa`).  The packet is sent to the all stations broadcast address `FF:FF:FF:FF:FF:FF` (MAC destination address).
 
-This packet is displayed by `tcpdump` as follows:
+This packet is displayed by *tcpdump* as follows:
 
 ```
 00:c0:9f:09:b8:db > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: arp who-has 10.0.0.2 tell 10.0.0.1
@@ -406,7 +406,7 @@ I have not performed much investigation on ARP frame padding, and I suspect that
 
 # 802.2 LLC/SNAP Framing
 
-By default, *arp-scan* sends ARP requests using Ethernet-II Ethernet framing, which is the standard Ethernet framing for TCP/IP.  If the `--llc` `(-L)` option is specified, then *arp-scan* will send ARP requests using IEEE 802.2 LLC/SNAP Framing instead, as defined in RFC 1042 "Standard for the transmission of IP datagrams over IEEE 802 networks".
+By default, *arp-scan* sends ARP requests using Ethernet-II Ethernet framing, which is the standard Ethernet framing for TCP/IP.  If the `--llc` `(-L)` option is specified, then *arp-scan* will send ARP requests using IEEE 802.2 LLC/SNAP Framing instead, as defined in RFC 1042 *Standard for the transmission of IP datagrams over IEEE 802 networks*.
 
 ![Ethernet-snap-frame](images/ethernet-snap-frame.svg)
 
@@ -868,13 +868,12 @@ I do not know what causes this behaviour, and suspect that it is a bug in the IP
 
 # Keeping the vendor data up to date
 
-The data used to decode the vendor string from the Ethernet MAC address is kept in three files:
+The data used to decode the vendor string from the Ethernet MAC address is kept in two files:
 
-* ieee-oui.txt - IEEE OUI data
-* ieee-iab.txt - IEEE IAB data
-* mac-vendor.txt - Manual ARP/Vendor mappings
+* ieee-oui.txt - MAC/Vendor mappings from the IEEE MA-L (OUI), MA-M, MA-S (OUI36) and IAB registries.
+* mac-vendor.txt - Manual MAC/Vendor mappings
 
-The first two of these are generated from the data on the IEEE website; the last one is manually maintained by the *arp-scan* author.
+The first of these are generated from the data on the IEEE website; the second is manually maintained by the *arp-scan* author.
 
 Each new release of *arp-scan* will contain updated versions of all three files.  However you can also update them yourself between releases, and it is suggested that you update from time to time to ensure that the data is up to date.
 
