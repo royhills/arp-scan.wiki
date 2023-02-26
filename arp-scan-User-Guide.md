@@ -20,7 +20,8 @@ The simplest way to scan the local network is with `arp-scan --localnet`.  This 
 ```
 $ arp-scan --localnet
 Interface: eth0, type: EN10MB, MAC: 50:65:f3:f0:70:a4, IPv4: 192.168.1.104
-Starting arp-scan 1.10.0 with 256 hosts (https://github.com/royhills/arp-scan)
+Target list from interface network 192.168.1.0 netmask 255.255.255.0
+Starting arp-scan 1.10.1 with 256 hosts (https://github.com/royhills/arp-scan)
 192.168.1.68    00:0c:29:67:b9:12       VMware, Inc.
 192.168.1.69    00:0c:29:f7:56:b6       VMware, Inc.
 192.168.1.70    00:0c:29:44:f7:70       VMware, Inc.
@@ -50,7 +51,7 @@ Starting arp-scan 1.10.0 with 256 hosts (https://github.com/royhills/arp-scan)
 192.168.1.208   b8:cb:29:e6:b7:1f       Dell Inc.
 
 29 packets received by filter, 0 packets dropped by kernel
-Ending arp-scan 1.10.0: 256 hosts scanned in 2.322 seconds (110.25 hosts/sec). 27 responded
+Ending arp-scan 1.10.1: 256 hosts scanned in 2.322 seconds (110.25 hosts/sec). 27 responded
 ```
 
 *arp-scan* will use the first available network interface by default. This can be changed with the `--interface` (`-I`) option. The example below shows an ISP router:
@@ -58,11 +59,12 @@ Ending arp-scan 1.10.0: 256 hosts scanned in 2.322 seconds (110.25 hosts/sec). 2
 ```
 $ arp-scan --localnet -I eth1
 Interface: eth1, type: EN10MB, MAC: 50:65:f3:f0:70:a5, IPv4: 10.0.1.82
-Starting arp-scan 1.10.0 with 4 hosts (https://github.com/royhills/arp-scan)
+Target list from interface network 10.0.1.80 netmask 255.255.255.252
+Starting arp-scan 1.10.1 with 4 hosts (https://github.com/royhills/arp-scan)
 10.0.1.81    04:5e:a4:90:ae:40       SHENZHEN NETIS TECHNOLOGY CO.,LTD
 
 1 packets received by filter, 0 packets dropped by kernel
-Ending arp-scan 1.10.0: 4 hosts scanned in 1.555 seconds (2.57 hosts/sec). 1 responded
+Ending arp-scan 1.10.1: 4 hosts scanned in 1.555 seconds (2.57 hosts/sec). 1 responded
 ```
 
 ## Specifying the Target IP Addresses
