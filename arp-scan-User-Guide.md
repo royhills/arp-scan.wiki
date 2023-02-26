@@ -53,8 +53,6 @@ Starting arp-scan 1.10.0 with 256 hosts (https://github.com/royhills/arp-scan)
 Ending arp-scan 1.10.0: 256 hosts scanned in 2.322 seconds (110.25 hosts/sec). 27 responded
 ```
 
-The host you are scanning from will never be listed because it won't respond to its own ARP requests.
-
 *arp-scan* will use the first available network interface by default. This can be changed with the `--interface` (`-I`) option. The example below shows an ISP router:
 
 ```
@@ -103,12 +101,16 @@ Starting arp-scan 1.10.0 with 16 hosts (https://github.com/royhills/arp-scan)
 Ending arp-scan 1.10.0 16 hosts scanned in 1.833 seconds (8.73 hosts/sec). 11 responded
 </pre>
 
+# Output Formats
+
+With the default output format, each responding host is displayed like this:
+
 `<IP Address>   <Hardware Address>   <Vendor Details>`
 
 The IP address, Hardware address and vendor details are each separated by a single TAB character.
 There is always a single blank line between the last responding system and the statistics display.
 
-*arp-scan* will never report the scanning host's own IP address, because the testing system won't respond to its own ARP request.  This is generally the desired behaviour, as we are almost never interested in the details of the testing system.
+*arp-scan* will never report the scanning host's own IP address, because the testing system won't respond to its own ARP request.
 
 Although *arp-scan* reports the datalink type as `EN10MB`, this does not necessarily mean that it is 10Mbit Ethernet; it could by any type (10Mbit, 100Mbit, 1Gbit or 802.11a/b/g).  `EN10MB` is the name used by libpcap for all types of Ethernet.
 
