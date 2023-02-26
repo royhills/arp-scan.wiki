@@ -55,16 +55,13 @@ Ending arp-scan 1.10.0: 256 hosts scanned in 2.322 seconds (110.25 hosts/sec). 2
 
 The host you are scanning from will never be listed because it won't respond to its own ARP requests.
 
-*arp-scan* will use the first available network interface by default. This can be changed with the `--interface` (`-I`) option. The example below shows a scan on the external interface with an ISP router (the IP address shown is fake):
+*arp-scan* will use the first available network interface by default. This can be changed with the `--interface` (`-I`) option. The example below shows an ISP router:
 
 ```
-$ arp-scan --localnet -v -I eth1
-Interface: eth1, type: EN10MB, MAC: 50:65:f3:f0:70:a5, IPv4: 121.121.7.82
-Using 111.222.7.80:255.255.255.252 for localnet
+$ arp-scan --localnet -I eth1
+Interface: eth1, type: EN10MB, MAC: 50:65:f3:f0:70:a5, IPv4: 10.0.1.82
 Starting arp-scan 1.10.0 with 4 hosts (https://github.com/royhills/arp-scan)
-111.222.7.81    04:5e:a4:90:ae:40       SHENZHEN NETIS TECHNOLOGY CO.,LTD
----     Pass 1 complete
----     Pass 2 complete
+10.0.1.81    04:5e:a4:90:ae:40       SHENZHEN NETIS TECHNOLOGY CO.,LTD
 
 1 packets received by filter, 0 packets dropped by kernel
 Ending arp-scan 1.10.0: 4 hosts scanned in 1.555 seconds (2.57 hosts/sec). 1 responded
@@ -289,18 +286,18 @@ Starting arp-scan 1.6.2 with 3 hosts (http://www.nta-monitor.com/tools/arp-scan/
 
 # ARP Ethernet Frame Padding
 
-ARP packets are only 28 bytes long, which is shorter than the minimum Ethernet frame length of 46 bytes. Therefore each ARP packet must be followed by at least 18 bytes of padding. If the ARP implementation doesn't pad the outgoing ARP frames, then the Ethernet driver must do so.
+All ARP packets are 28 bytes long, which is less than 46 byte minimum Ethernet frame length. So each ARP packet will be followed by at least 18 bytes of padding. If the ARP implementation doesn't pad the outgoing ARP frames, the operating system will do so.
 
-The diagram below shows an ARP packet within an Ethernet frame with padding to achieve the minimum Ethernet frame size.
+Below is an ARP packet within an Ethernet frame with zero padding to achieve the minimum frame size:
 
 ![Ethernet-padding](images/ethernet-padding.svg)
 
-*arp-scan* can add arbitary padding data to the outgoing ARP requests with the `--padding` option.  If the `--verbose` option is specified, then *arp-scan* will report any non-zero padding on received ARP responses.
+*arp-scan* can add arbitary padding data to the outgoing ARP requests with the `--padding` option. With the `--verbose` option, *arp-scan* will report any non-zero padding on ARP responses.
 
 Most implementations will pad up to the minimum frame length with zero bytes, but not all implementations do this.  Below are some examples of systems that return non-zero padding bytes:
 
 <pre>
-$ arp-scan --interface=eth0 --padding=0102030405060708 --verbose 192.168.1.0/24 | grep Padding
+$ arp-scan --padding=0102030405060708 --verbose 192.168.1.0/24 | grep Padding
 192.168.1.147   00:11:24:84:a1:b2   Apple Computer          Padding=555555555555555555555555555555555555
 192.168.1.153   00:10:db:26:4d:52   Juniper Networks, Inc.  Padding=888888888888888888888888888888888888
 192.168.1.158   08:00:20:a0:09:a4   SUN MICROSYSTEMS INC.   Padding=555555555555555555555555555555555555
@@ -310,19 +307,24 @@ $ arp-scan --interface=eth0 --padding=0102030405060708 --verbose 192.168.1.0/24 
 192.168.1.250   00:06:d7:55:0f:40   Cisco Systems, Inc.     Padding=00000000000000000000000000000000000005060708
 </pre>
 
-In the example above, the systems are:
+The associated operating systems are:
 
 | **IP Address** | **Operating System** | **Notes** |
 |---|---|---|
-| 192.168.1.147 | MacOS 10.4 | pads with 18 bytes of 0x55 (binary 01010101) |
-| 192.168.1.153 | NetScreen ScreenOS 5.0.0 | pads with 18 bytes of 0x88 (binary 10001000) |
-| 192.168.1.158 | Solaris 8/SPARC, qfe Ethernet | pads with 18 bytes of 0x55 (binary 01010101) |
+| 192.168.1.147 | MacOS 10.4 | pads with 18 bytes of `0x55` (`0b01010101`) |
+| 192.168.1.153 | NetScreen ScreenOS 5.0.0 | pads with 18 bytes of `0x88` (`0b10001000`) |
+| 192.168.1.158 | Solaris 8/SPARC, qfe Ethernet | pads with 18 bytes of `0x55` |
 | 192.168.1.190 | Xerox Phaser 6200 | re-uses the padding from the ARP request frame |
 | 192.168.1.192 | HP JetDirect | re-uses the padding from the ARP request frame |
 | 192.168.1.249 | Linux with eepro100 driver | adds four non-zero bytes at the end of the padding |
 | 192.168.1.250 | Cisco Catalyst IOS 12.0 | adds part of the padding from the request frame |
 
-I have not performed much investigation on ARP frame padding, and I suspect that there are more oddities waiting to be discovered.
+Here is another example from a 2022 vintage Maxis VDSL router. It has two padding values, which it seems to choose at random:
+
+```
+192.168.1.1    04:5e:a4:90:ae:40       SHENZHEN NETIS TECHNOLOGY CO.,LTD       Padding=000000000000666000006660000000050001
+192.168.1.1    04:5e:a4:90:ae:40       SHENZHEN NETIS TECHNOLOGY CO.,LTD       Padding=000800000000000070000000000001340000
+```
 
 # 802.2 LLC/SNAP Framing
 
