@@ -9,7 +9,7 @@
 * Decode and display any returned packets. *arp-scan* will decode and display any received ARP packets and lookup the vendor using the MAC address.
 * Fingerprint IP hosts using the `arp-fingerprint` tool.
 
-# Using arp-scan for system discovery
+# Using *arp-scan* for system discovery
 
 *arp-scan* can be used to discover IPv4 hosts on the local Ethernet or wireless network, including hosts that block IP traffic.
 
@@ -411,33 +411,33 @@ We can see that all six of the MAC addresses are very close together.  They all 
 
 Many routers will issue [proxy arp](http://en.wikipedia.org/wiki/Proxy_arp) replies for addresses that belong on a different interface. Cisco routers do this by default.
 
-Here is an example of proxy ARP responses from a Cisco router.  In this example, the network 172.18.0.0/28 is on a different Ethernet interface from the testing system.
+Here is an example of proxy ARP responses from a Cisco router:
 <pre>
-$ arp-scan --interface=eth0 172.18.0.0/28
-Interface: eth0, datalink type: EN10MB (Ethernet)
-Starting arp-scan 1.5.2 with 16 hosts (http://www.nta-monitor.com/tools/arp-scan/)
-172.18.0.0      00:04:27:6a:5d:a1       Cisco Systems, Inc.
-172.18.0.1      00:04:27:6a:5d:a1       Cisco Systems, Inc.
-172.18.0.2      00:04:27:6a:5d:a1       Cisco Systems, Inc.
-172.18.0.3      00:04:27:6a:5d:a1       Cisco Systems, Inc.
-172.18.0.4      00:04:27:6a:5d:a1       Cisco Systems, Inc.
-172.18.0.5      00:04:27:6a:5d:a1       Cisco Systems, Inc.
-172.18.0.6      00:04:27:6a:5d:a1       Cisco Systems, Inc.
-172.18.0.7      00:04:27:6a:5d:a1       Cisco Systems, Inc.
-172.18.0.8      00:04:27:6a:5d:a1       Cisco Systems, Inc.
-172.18.0.9      00:04:27:6a:5d:a1       Cisco Systems, Inc.
-172.18.0.10     00:04:27:6a:5d:a1       Cisco Systems, Inc.
-172.18.0.11     00:04:27:6a:5d:a1       Cisco Systems, Inc.
-172.18.0.12     00:04:27:6a:5d:a1       Cisco Systems, Inc.
-172.18.0.13     00:04:27:6a:5d:a1       Cisco Systems, Inc.
-172.18.0.14     00:04:27:6a:5d:a1       Cisco Systems, Inc.
-172.18.0.15     00:04:27:6a:5d:a1       Cisco Systems, Inc.
+$ arp-scan 172.18.0.0/28
+Interface: eth0, type: EN10MB, MAC: a0:b3:cc:e8:0e:94, IPv4: 10.133.170.8
+Starting arp-scan 1.10.0 with 16 hosts (https://github.com/royhills/arp-scan)
+172.18.0.0      00:fc:ba:77:0f:4d       Cisco Systems, Inc
+172.18.0.1      00:fc:ba:77:0f:4d       Cisco Systems, Inc
+172.18.0.2      00:fc:ba:77:0f:4d       Cisco Systems, Inc
+172.18.0.3      00:fc:ba:77:0f:4d       Cisco Systems, Inc
+172.18.0.4      00:fc:ba:77:0f:4d       Cisco Systems, Inc
+172.18.0.5      00:fc:ba:77:0f:4d       Cisco Systems, Inc
+172.18.0.6      00:fc:ba:77:0f:4d       Cisco Systems, Inc
+172.18.0.7      00:fc:ba:77:0f:4d       Cisco Systems, Inc
+172.18.0.8      00:fc:ba:77:0f:4d       Cisco Systems, Inc
+172.18.0.9      00:fc:ba:77:0f:4d       Cisco Systems, Inc
+172.18.0.10     00:fc:ba:77:0f:4d       Cisco Systems, Inc
+172.18.0.11     00:fc:ba:77:0f:4d       Cisco Systems, Inc
+172.18.0.12     00:fc:ba:77:0f:4d       Cisco Systems, Inc
+172.18.0.13     00:fc:ba:77:0f:4d       Cisco Systems, Inc
+172.18.0.14     00:fc:ba:77:0f:4d       Cisco Systems, Inc
+172.18.0.15     00:fc:ba:77:0f:4d       Cisco Systems, Inc
 
-18 packets received by filter, 0 packets dropped by kernel
-Ending arp-scan 1.5.2: 16 hosts scanned in 0.655 seconds (24.43 hosts/sec).  16 responded
+16 packets received by filter, 0 packets dropped by kernel
+Ending arp-scan 1.10.0 16 hosts scanned in 0.608 seconds (26.32 hosts/sec). 16 responded
 </pre>
 
-It's normally fairly easy to spot proxy ARP replies because:
+It is easy to spot proxy ARP replies because:
 
 * You get responses for all addresses in the IP network
 * All responses use the same Ethernet MAC address
