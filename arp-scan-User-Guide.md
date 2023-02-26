@@ -2,79 +2,109 @@
 
 # Introduction to arp-scan
 
-*arp-scan* is a command-line tool for system discovery and fingerprinting.  It constructs and sends ARP requests to the specified IP addresses, and displays any responses that are received.
+*arp-scan* is a command-line tool for host discovery and fingerprinting.  It sends ARP requests for the specified hosts and displays the responses received. *arp-scan* allows you to:
 
-*arp-scan* allows you to:
-
-* Send ARP packets to any number of destination hosts, using a configurable output bandwidth or packet rate. This is useful for system discovery, where you may need to scan large address spaces.
+* Send ARP packets to any number of destination hosts, using a configurable output bandwidth or packet rate, permitting efficient scanning of large address ranges.
 * Construct the outgoing ARP packet in a flexible way. *arp-scan* gives control of all of the fields in the ARP packet, the fields in the Ethernet frame header and any padding data after the ARP packet.
 * Decode and display any returned packets. *arp-scan* will decode and display any received ARP packets and lookup the vendor using the MAC address.
 * Fingerprint IP hosts using the `arp-fingerprint` tool.
 
 # Using arp-scan for system discovery
 
-*arp-scan* can be used to discover IP hosts on the local network.  It can discover all hosts, including those that block all IP traffic such as firewalls and systems with ingress filters.
+*arp-scan* can be used to discover IPv4 hosts on the local Ethernet or wireless network, including hosts that block IP traffic.
 
-*arp-scan* works on Ethernet and 802.11 wireless networks. It does not support serial links such as PPP or SLIP, because ARP is not supported on them.
+## Scanning the local network with *--localnet*
 
-# Discovering all hosts on the local network
+The simplest way to scan the local network is with `arp-scan --localnet`.  This will scan all IPv4 addresses within the network defined by the interface IP address and netmask (network and broadcast addresses included). For example:
 
-If the system you are testing from has an address on the network you wish to scan, the simplest way to scan it is with a command similar to:
-`arp-scan --interface=eth0 --localnet`.
+```
+$ arp-scan --localnet
+Interface: eth0, type: EN10MB, MAC: 50:65:f3:f0:70:a4, IPv4: 192.168.1.104
+Starting arp-scan 1.10.0 with 256 hosts (https://github.com/royhills/arp-scan)
+192.168.1.68    00:0c:29:67:b9:12       VMware, Inc.
+192.168.1.69    00:0c:29:f7:56:b6       VMware, Inc.
+192.168.1.70    00:0c:29:44:f7:70       VMware, Inc.
+192.168.1.71    00:0c:29:a1:ad:df       VMware, Inc.
+192.168.1.73    00:0c:29:20:21:e2       VMware, Inc.
+192.168.1.74    00:0c:29:90:07:e9       VMware, Inc.
+192.168.1.75    00:0c:29:66:9e:c2       VMware, Inc.
+192.168.1.76    00:0c:29:d0:e1:ea       VMware, Inc.
+192.168.1.82    9c:b6:54:bb:f3:ec       Hewlett Packard
+192.168.1.83    00:9c:02:a5:7b:26       Hewlett Packard
+192.168.1.84    00:21:9b:fd:b9:b3       Dell Inc.
+192.168.1.85    00:02:b3:eb:5a:f8       Intel Corporation
+192.168.1.91    00:9c:02:a5:7b:29       Hewlett Packard
+192.168.1.92    d4:ae:52:d0:07:6f       Dell Inc.
+192.168.1.93    d4:ae:52:d0:04:9b       Dell Inc.
+192.168.1.94    9c:b6:54:bb:f3:ee       Hewlett Packard
+192.168.1.96    9c:b6:54:bb:f5:35       Hewlett Packard
+192.168.1.97    00:0c:29:0e:95:20       VMware, Inc.
+192.168.1.102   00:80:91:cd:a7:45       TOKYO ELECTRIC CO.,LTD
+192.168.1.106   50:65:f3:f0:6d:7c       Hewlett Packard
+192.168.1.107   50:65:f3:f0:6d:7e       Hewlett Packard
+192.168.1.202   08:f1:ea:af:f6:08       Hewlett Packard Enterprise
+192.168.1.203   08:f1:ea:af:f6:b8       Hewlett Packard Enterprise
+192.168.1.204   08:f1:ea:af:f6:0b       Hewlett Packard Enterprise
+192.168.1.205   08:f1:ea:af:f6:bb       Hewlett Packard Enterprise
+192.168.1.206   00:08:a2:11:89:d8       ADI Engineering, Inc.
+192.168.1.208   b8:cb:29:e6:b7:1f       Dell Inc.
 
-Here, `--interface=eth0` represents the interface to use for scanning, and `--localnet` makes *arp-scan* scan all possible IP addresses on the network connected to this interface, as defined by the interface IP address and netmask. You can omit the `--interface` option, in which case *arp-scan* will search the system interface list for the lowest numbered, configured up interface (excluding loopback).
+29 packets received by filter, 0 packets dropped by kernel
+Ending arp-scan 1.10.0: 256 hosts scanned in 2.322 seconds (110.25 hosts/sec). 27 responded
+```
 
-The network interface name depends on the operating system you are using, the network type (Ethernet, Wireless Etc), and for some operating systems on the interface card type as well.  In this document, the interface name `eth0` is used for examples except where a different network type is being discussed.
+The host you are scanning from will never be listed because it won't respond to its own ARP requests.
 
-All *arp-scan* options have both a long form like `--interface=eth0` and a corresponding short form like `-I eth0`.  I always use the long form in this document for clarity.
+*arp-scan* will use the first available network interface by default. This can be changed with the `--interface` (`-I`) option. The example below shows a scan on the external interface with an ISP router (the IP address shown is fake):
 
-Here is an example showing *arp-scan* being run against the local network:
+```
+$ arp-scan --localnet -v -I eth1
+Interface: eth1, type: EN10MB, MAC: 50:65:f3:f0:70:a5, IPv4: 121.121.7.82
+Using 111.222.7.80:255.255.255.252 for localnet
+Starting arp-scan 1.10.0 with 4 hosts (https://github.com/royhills/arp-scan)
+111.222.7.81    04:5e:a4:90:ae:40       SHENZHEN NETIS TECHNOLOGY CO.,LTD
+---     Pass 1 complete
+---     Pass 2 complete
+
+1 packets received by filter, 0 packets dropped by kernel
+Ending arp-scan 1.10.0: 4 hosts scanned in 1.555 seconds (2.57 hosts/sec). 1 responded
+```
+
+## Specifying the Target IP Addresses
+
+You can specify the target IP addresses instead of using `--localnet`. The following target specifications are supported:
+
+* A single IP address, e.g. `192.168.1.1` or hostname. Use the `--numeric` (`-n`) option to prevent DNS resolution of target hostnames.
+* A network in CIDR format, e.g. `192.168.1.0/24` (includes network and broadcast addresses).
+* A network in `<network>`:`<netmask>` format, e.g. `192.168.1.0:255.255.255.0` (includes network and broadcast addresses).
+* An inclusive range in `<start>`-`<end>` format, e.g. `192.168.1.3-192.168.1.27`
+
+The targets can be specified in two ways:
+
+* As command line arguments, e.g. `arp-scan 192.168.1.1 192.168.1.2 192.168.1.3` or `arp-scan 192.168.1.0/24`
+* Use the `--file` (`-f`) option to read from the specified file. One target specification per line. Use `-` for standard input. e.g. `echo 192.168.1.0/24 | arp-scan -f -`
+
+For example here is a scan of the 16 addresses in `10.133.170.16/28`:
 
 <pre>
-$ arp-scan --interface=eth0 --localnet
-Interface: eth0, datalink type: EN10MB (Ethernet)
-Starting arp-scan 1.5.2 with 256 hosts (http://www.nta-monitor.com/tools/arp-scan/)
-192.168.1.1     00:c0:9f:09:b8:db       QUANTA COMPUTER, INC.
-192.168.1.4     00:02:b3:bb:5c:09       Intel Corporation
-192.168.1.3     00:02:b3:bb:66:98       Intel Corporation
-192.168.1.5     00:02:a5:90:c3:e6       Compaq Computer Corporation
-192.168.1.6     00:c0:9f:0b:91:d1       QUANTA COMPUTER, INC.
-192.168.1.8     00:02:b3:3d:13:5e       Intel Corporation
-192.168.1.9     00:02:b3:bb:66:bd       Intel Corporation
-192.168.1.10    00:02:b3:63:cd:16       Intel Corporation
-192.168.1.12    00:02:a5:de:c2:17       Compaq Computer Corporation
-192.168.1.13    00:02:b3:91:4e:74       Intel Corporation
-192.168.1.14    00:02:a5:a9:27:29       Compaq Computer Corporation
-192.168.1.17    00:12:3f:ae:c1:df       Dell Inc
-192.168.1.19    00:90:27:43:c0:57       INTEL CORPORATION
-192.168.1.24    00:12:3f:d4:3c:06       Dell Inc
-192.168.1.29    00:08:74:c0:89:1d       Dell Computer Corp.
-192.168.1.34    00:08:74:c0:40:ce       Dell Computer Corp.
-192.168.1.36    00:0c:29:d0:a2:18       VMware, Inc.
-192.168.1.44    00:18:8b:7a:fe:10       Dell
-192.168.1.47    00:12:3f:d4:41:86       Dell Inc
-192.168.1.105   00:13:72:09:ad:76       Dell Inc.
-192.168.1.148   00:90:27:9d:2a:0b       INTEL CORPORATION
-192.168.1.155   00:10:db:74:d0:52       Juniper Networks, Inc.
-192.168.1.189   00:14:38:93:93:7e       Hewlett Packard
-192.168.1.191   00:01:e6:57:8b:68       Hewlett-Packard Company
-192.168.1.195   00:10:83:f2:83:76       HEWLETT-PACKARD COMPANY
-192.168.1.196   00:30:c1:ae:31:5c       HEWLETT-PACKARD
-192.168.1.204   00:11:43:0f:f2:dd       DELL INC.
-192.168.1.202   00:d0:b7:25:61:6c       INTEL CORPORATION
-192.168.1.222   00:90:27:9d:48:90       INTEL CORPORATION
-192.168.1.192   00:01:e6:27:27:6e       Hewlett-Packard Company
-192.168.1.234   00:c0:9f:0d:00:9a       QUANTA COMPUTER, INC.
-192.168.1.251   00:04:27:6a:5d:a1       Cisco Systems, Inc.
-192.168.1.250   00:06:d7:55:0f:40       Cisco Systems, Inc.
+$ arp-scan 10.133.170.16/28
+Interface: eth0, type: EN10MB, MAC: a0:b3:cc:e8:0e:94, IPv4: 10.133.170.8
+Starting arp-scan 1.10.0 with 16 hosts (https://github.com/royhills/arp-scan)
+10.133.170.16   bc:30:5b:e8:da:76       Dell Inc.
+10.133.170.17   00:0c:29:25:cc:09       VMware, Inc.
+10.133.170.18   a0:b3:cc:e2:1b:e8       Hewlett Packard
+10.133.170.19   a0:b3:cc:ea:8c:72       Hewlett Packard
+10.133.170.20   a0:b3:cc:df:a6:00       Hewlett Packard
+10.133.170.23   94:18:82:ab:1b:8f       Hewlett Packard Enterprise
+10.133.170.24   28:92:4a:30:76:0b       Hewlett Packard
+10.133.170.25   00:0c:29:5a:89:4d       VMware, Inc.
+10.133.170.27   84:34:97:11:8d:40       Hewlett Packard
+10.133.170.29   9c:b6:54:bb:dc:e0       Hewlett Packard
+10.133.170.31   00:0c:29:c4:89:eb       VMware, Inc.
 
-34 packets received by filter, 0 packets dropped by kernel
-Ending arp-scan 1.5.2: 256 hosts scanned in 1.717 seconds (149.10 hosts/sec).  33 responded
+11 packets received by filter, 0 packets dropped by kernel
+Ending arp-scan 1.10.0 16 hosts scanned in 1.833 seconds (8.73 hosts/sec). 11 responded
 </pre>
-
-Here *arp-scan* scans the `192.168.1.0/24` network attached to `eth0`.  It sends an ARP request for each IP address in the attached network (including the network and broadcast addresses) and for each host that responds, it displays the host's IP address, MAC address and the vendor string corresponding to the MAC address (this is generally determined by the first three bytes of the MAC address).
-
-Any hosts that respond to the ARP request are displayed in the format:
 
 `<IP Address>   <Hardware Address>   <Vendor Details>`
 
@@ -84,40 +114,6 @@ There is always a single blank line between the last responding system and the s
 *arp-scan* will never report the scanning host's own IP address, because the testing system won't respond to its own ARP request.  This is generally the desired behaviour, as we are almost never interested in the details of the testing system.
 
 Although *arp-scan* reports the datalink type as `EN10MB`, this does not necessarily mean that it is 10Mbit Ethernet; it could by any type (10Mbit, 100Mbit, 1Gbit or 802.11a/b/g).  `EN10MB` is the name used by libpcap for all types of Ethernet.
-
-# Specifying a list of IP addresses
-
-It is possible to specify a list of IP addresses to send ARP requests for instead of using `--localnet` to specify all the addresses within the attached network.  There are five ways to specify the list of target addresses:
-
-* Specify a list of IP addresses as arguments, e.g. `arp-scan --interface=eth0 192.168.1.1 192.168.1.2 192.168.1.3`
-* Specify the network in `<network>/<bits>` format, e.g. `arp-scan --interface=eth0 192.168.1.0/24`
-* Specify the network in `<network>:<netmask>` format, e.g. `arp-scan --interface=eth0 192.168.1.0:255.255.255.0`
-* Specify the inclusive address range in `<start>-<end>` format, e.g. `arp-scan --interface=eth0 192.168.1.3-192.168.1.27`
-* Read the list of IP addresses from a file, e.g. `arp-scan --interface=eth0 --file=ip-address-list.txt`
-
-For the network specifications, `<network>`/`<bits>` and `<network>`:`<netmask>`, the resulting list of IP addresses includes the network and broadcast addresses.  When reading the IP addresses from a file, the file should contain one IP address per line.
-
-It is possible to use hostnames instead of IP addresses, e.g. `arp-scan --interface=eth0 orion`.  This will lookup the IP address for `orion` with `gethostbyname()`.  It is possible to disable this, so that all arguments must be IP addresses, with the `--numeric` option.  In this case, the `inet_pton()` function is used to convert the IP address string.
-
-The `--numeric` option is useful when DNS is not working, where it can avoid long delays caused by failed DNS lookups.  If you find that *arp-scan* is taking a long time to run, this is one of the first things to try.
-
-Don't forget that the ARP protocol only works on the local Ethernet segment, and cannot be routed. So you cannot use *arp-scan* to discover hosts behind routers with the exception of remote interfaces on some multi-homed systems, and proxy-arp responses from routers.
-
-Here is an example showing *arp-scan* being run against the eight addresses in the network 192.168.1.0/29:
-
-<pre>
-$ arp-scan --interface=eth0 192.168.1.0/29
-Interface: eth0, datalink type: EN10MB (Ethernet)
-Starting arp-scan 1.5.2 with 8 hosts (http://www.nta-monitor.com/tools/arp-scan/)
-192.168.1.1     00:c0:9f:09:b8:db       QUANTA COMPUTER, INC.
-192.168.1.3     00:02:b3:bb:66:98       Intel Corporation
-192.168.1.4     00:02:b3:bb:5c:09       Intel Corporation
-192.168.1.5     00:02:a5:90:c3:e6       Compaq Computer Corporation
-192.168.1.6     00:c0:9f:0b:91:d1       QUANTA COMPUTER, INC.
-
-6 packets received by filter, 0 packets dropped by kernel
-Ending arp-scan 1.5.2: 8 hosts scanned in 0.885 seconds (9.04 hosts/sec).  5 responded
-</pre>
 
 # Using an interface without an IP address
 
