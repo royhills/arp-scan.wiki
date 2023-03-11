@@ -496,46 +496,59 @@ However, Linux also replies if the IP address in `ar$spa` is routed through the 
 
 ## 802.11 wireless networks
 
-*arp-scan* works on 802.11 wireless (wifi) networks in exactly the same way as it does on conventional Ethernet networks, because wireless networks use the same Ethernet data-link protocol as normal Ethernet.
-
-The main differences when running *arp-scan* on wireless networks are:
+*arp-scan* works on 802.11 wireless as well as wired Ethernet. The main differences are:
 
 * You need to associate with the network before you can start scanning.
-* Wireless networks use MAC address filtering much more than wired networks do, so you might find that your MAC address is blocked.  *arp-scan* lets you change the source MAC address in the Ethernet header with the `--srcaddr` option, and this is sometimes useful in these situations.
-* Hosts on wireless networks are more transient than those on wired networks, so it's often worth scanning a few times with a time gap between scans.
+* Wireless networks may use MAC address filtering. If your MAC address is blocked you can change the source MAC address in the Ethernet header with the `--srcaddr` option.
+* Wireless host are more transient than wired hosts, so it often worth scanning a few times with a time gap between scans.
 
-Below is an example of *arp-scan* being used on an 802.11g wireless network.  In this example we are scanning from a Linux laptop with a Proxim 802.11g card that is associated with a Linksys WRT54G access point.
+Here is a scan on a 802.11ac network using Linux with a Broadcom BCM43602 SoC:
 
 <pre>
-$ iwconfig ath0
-ath0      IEEE 802.11g  ESSID:"what ever i want"  Nickname:""
-          Mode:Managed  Frequency:2.437 GHz  Access Point: 00:12:17:C7:E0:E2
-          Bit Rate:48 Mb/s   Tx-Power:31 dBm   Sensitivity=0/3
-          Retry:off   RTS thr:off   Fragment thr:off
-          Power Management:off
-          Link Quality=61/94  Signal level=-37 dBm  Noise level=-98 dBm
-          Rx invalid nwid:370  Rx invalid crypt:0  Rx invalid frag:0
-          Tx excessive retries:0  Invalid misc:0   Missed beacon:0
+ubuntu@ubuntu:~$ iwconfig wlp2s0
+wlp2s0    IEEE 802.11  ESSID:"TALKTALK208208"
+          Mode:Managed  Frequency:2.462 GHz  Access Point: 38:D5:47:E5:6A:48
+          Bit Rate=58.5 Mb/s   Tx-Power=31 dBm
+          Retry short limit:7   RTS thr:off   Fragment thr:off
+          Power Management:on
+          Link Quality=44/70  Signal level=-66 dBm
+          Rx invalid nwid:0  Rx invalid crypt:0  Rx invalid frag:0
+          Tx excessive retries:17  Invalid misc:0   Missed beacon:0
 
-$ ifconfig ath0
-ath0      Link encap:Ethernet  HWaddr 00:20:A6:51:5E:51
-          inet addr:192.168.1.101  Bcast:192.168.1.255  Mask:255.255.255.0
-          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-          RX packets:9326 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:10425 errors:0 dropped:0 overruns:0 carrier:0
-          collisions:0 txqueuelen:0
-          RX bytes:3385479 (3.2 MiB)  TX bytes:876041 (855.5 KiB)
+ubuntu@ubuntu:~$ ifconfig wlp2s0
+wlp2s0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 192.168.1.234  netmask 255.255.255.0  broadcast 192.168.1.255
+        inet6 fe80::da2f:a5f3:3acd:dce5  prefixlen 64  scopeid 0x20<link>
+        ether 44:1c:a8:e3:08:79  txqueuelen 1000  (Ethernet)
+        RX packets 35853  bytes 41777304 (41.7 MB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 21431  bytes 2194504 (2.1 MB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 
-$ arp-scan --interface=ath0 --localnet
-Interface: ath0, datalink type: EN10MB (Ethernet)
-Starting arp-scan 1.5.2 with 256 hosts (http://www.nta-monitor.com/tools/arp-scan/)
-192.168.1.1     00:12:17:c7:e0:e0       Cisco-Linksys, LLC
-192.168.1.102   00:13:02:34:26:c7       Intel Corporate
+ubuntu@ubuntu:~$ arp-scan --localnet
+Interface: wlp2s0, type: EN10MB, MAC: 44:1c:a8:e3:08:79, IPv4: 192.168.1.234
+Target list from interface: network 192.168.1.0 netmask 255.255.255.0
+Starting arp-scan 1.10.1-git with 256 hosts (https://github.com/royhills/arp-scan)
+192.168.1.1     00:0d:b9:3f:74:be       PC Engines GmbH
+192.168.1.2     38:d5:47:e5:6a:48       ASUSTek COMPUTER INC.
+192.168.1.3     a8:a1:59:e0:17:f8       ASRock Incorporation
+192.168.1.11    b8:27:eb:6f:a6:79       Raspberry Pi Foundation
+192.168.1.13    aa:a1:59:14:fa:0a       (Unknown: locally administered)
+192.168.1.115   3c:2a:f4:73:b5:f6       Brother Industries, LTD.
+192.168.1.213   90:11:95:dd:94:00       Amazon Technologies Inc.
+192.168.1.215   ac:ae:19:a2:20:cc       Roku, Inc
+192.168.1.217   b4:2e:99:1d:cd:0d       GIGA-BYTE TECHNOLOGY CO.,LTD.
+192.168.1.219   d8:be:65:cb:ab:02       Amazon Technologies Inc.
+192.168.1.235   e4:75:dc:0b:87:50       Arcadyan Corporation
+192.168.1.237   58:03:fb:ce:0f:76       Hangzhou Hikvision Digital Technology Co.,Ltd.
+192.168.1.238   74:7a:90:9f:5d:dd       Murata Manufacturing Co., Ltd.
+192.168.1.212   10:96:93:a7:ed:f9       Amazon Technologies Inc.
+192.168.1.216   64:90:c1:02:5c:70       Beijing Xiaomi Mobile Software Co., Ltd
+192.168.1.211   5c:e5:0c:46:3e:10       Beijing Xiaomi Mobile Software Co., Ltd
+
+16 packets received by filter, 0 packets dropped by kernel
+Ending arp-scan 1.10.1-git: 256 hosts scanned in 2.134 seconds (119.96 hosts/sec). 16 responded
 </pre>
-
-We can see that there are two hosts on the wireless network: the access point at IP address 192.168.1.1, and another laptop at 192.168.1.102.
-
-Note that the discovered MAC address for the access point is not the same as the access point MAC address reported by iwconfig, although they are so close that they obviously belong to the same device.  I suspect that the wireless ethernet interface on this AP does not actually have an IP address, but is bridged to the LAN interface which does.
 
 ## Determining the interface netmask
 
