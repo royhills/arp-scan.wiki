@@ -496,26 +496,26 @@ However, Linux also replies if the IP address in `ar$spa` is routed through the 
 
 ## 802.11 wireless networks
 
-*arp-scan* works on 802.11 wireless as well as wired Ethernet. The main differences are:
+You can scan 802.11 wireless as well as wired Ethernet. The main differences are:
 
-* You need to associate with the network before you can start scanning.
-* Wireless networks may use MAC address filtering. If your MAC address is blocked you can change the source MAC address in the Ethernet header with the `--srcaddr` option.
+* You must associate with the network before scanning.
+* Wireless networks may use MAC address filtering. Changing the Ethernet source address with the `--srcaddr` option might help.
 * Wireless host are more transient than wired hosts, so it often worth scanning a few times with a time gap between scans.
 
-Here is a scan on a 802.11ac network using Linux with a Broadcom BCM43602 SoC:
+Here is a scan on a 802.11ac network using Linux on a laptop with a Broadcom BCM43602 SoC:
 
 <pre>
-ubuntu@ubuntu:~$ iwconfig wlp2s0
-wlp2s0    IEEE 802.11  ESSID:"TALKTALK208208"
-          Mode:Managed  Frequency:2.462 GHz  Access Point: 38:D5:47:E5:6A:48
-          Bit Rate=58.5 Mb/s   Tx-Power=31 dBm
+$ iwconfig wlp2s0
+wlp2s0    IEEE 802.11  ESSID:"what ever you want"
+          Mode:Managed  Frequency:5.22 GHz  Access Point: 38:D5:47:E5:6A:4C
+          Bit Rate=39 Mb/s   Tx-Power=31 dBm
           Retry short limit:7   RTS thr:off   Fragment thr:off
           Power Management:on
-          Link Quality=44/70  Signal level=-66 dBm
+          Link Quality=32/70  Signal level=-78 dBm
           Rx invalid nwid:0  Rx invalid crypt:0  Rx invalid frag:0
-          Tx excessive retries:17  Invalid misc:0   Missed beacon:0
+          Tx excessive retries:0  Invalid misc:0   Missed beacon:0
 
-ubuntu@ubuntu:~$ ifconfig wlp2s0
+$ ifconfig wlp2s0
 wlp2s0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         inet 192.168.1.234  netmask 255.255.255.0  broadcast 192.168.1.255
         inet6 fe80::da2f:a5f3:3acd:dce5  prefixlen 64  scopeid 0x20<link>
@@ -525,7 +525,7 @@ wlp2s0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         TX packets 21431  bytes 2194504 (2.1 MB)
         TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 
-ubuntu@ubuntu:~$ arp-scan --localnet
+$ arp-scan --localnet
 Interface: wlp2s0, type: EN10MB, MAC: 44:1c:a8:e3:08:79, IPv4: 192.168.1.234
 Target list from interface: network 192.168.1.0 netmask 255.255.255.0
 Starting arp-scan 1.10.1-git with 256 hosts (https://github.com/royhills/arp-scan)
