@@ -136,6 +136,8 @@ Where  `n`  is  the  number  of hosts in the list, `i` is the time interval betw
 
 With  65,536 hosts, the default bandwidth of 256,000 bits/second (which results in a packet interval of 2ms), the default timeout of 100ms, and a  single  pass (`--retry=1`), and assuming an overhead of 1 second, the scan would take 65536*0.002 + 0.1 + 1 = 132.172  seconds,  or  about  2 minutes 12 seconds.
 
+![arp scan timings](images/arp-scan-timings.svg)
+
 # Using arp-scan for system fingerprinting
 
 In addition to system discovery, you can also use *arp-scan* to perform various types of system fingerprinting as detailed below.  This is particually useful on Firewalls and systems employing IP ingress filtering that do not have any accessible IP network services.
