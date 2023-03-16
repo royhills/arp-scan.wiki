@@ -140,17 +140,18 @@ arp-scan uses the `select()` system call to wait for a specified period or until
 
 `select()` does not provide precise delays for the small intervals arp-scan requires: the interval is rounded up to the system clock granularity, kernel scheduling delays can increase the interval, and receiving a response packet causes it to return early.
 
-This graph shows the timings of four runs with different interval settings. In each case, the network 10.0.0.0/24 (256 hosts) was scanned from a Linux system running kernel 4.19.0 on a Xeon E31220 CPU. The timing data was gathered by running `tcpdump` with the `-ttt` option to print inter-packet delta times with microsecond resolution.
-
-| Interval | Bandwidth |
-| microseconds | bits/s |
-| --- | --- |
-| 2000 | 256 Kbit/s |
-| 1000 | 512 Kbit/s |
-| 500 | 1 Mbit/s |
-| 250 | 2 Mbit/s |
+The graph below shows the timings of four runs with different interval settings. In each case, the network 10.0.0.0/24 (256 hosts) was scanned from a Linux system running kernel 4.19.0 on a Xeon E31220 CPU. The timing data was gathered by running `tcpdump` with the `-ttt` option to print inter-packet delta times with microsecond resolution.
 
 ![arp-scan timings](images/arp-scan-timings.svg)
+
+The relationship between the specified interval and the corresponding bandwith utilisation is shown by the following table. The ARP request packets are all 64 bytes long.
+
+| microseconds | K bits/s |
+| --: | --: |
+| 2000 | 256 |
+| 1000 | 512 |
+| 500 | 1024 |
+| 250 | 2028 |
 
 # Using arp-scan for system fingerprinting
 
