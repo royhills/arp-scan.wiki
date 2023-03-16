@@ -136,6 +136,20 @@ Where  `n`  is  the  number  of hosts in the list, `i` is the time interval betw
 
 With  65,536 hosts, the default bandwidth of 256,000 bits/second (which results in a packet interval of 2ms), the default timeout of 100ms, and a  single  pass (`--retry=1`), and assuming an overhead of 1 second, the scan would take 65536*0.002 + 0.1 + 1 = 132.172  seconds,  or  about  2 minutes 12 seconds.
 
+arp-scan uses the `select()` system call to wait for a specified period or until a reponse packet is received, and `gettimeofday()` to get the current time. arp-scan measures elapsed time in microseconds using 64-bit integer values.
+
+`select()` does not provide precise delays for the small intervals arp-scan requires: the interval is rounded up to the system clock granularity, kernel scheduling delays can increase the interval, and receiving a response packet causes it to return early.
+
+This graph shows the timings of four runs with different interval settings. In each case, the network 10.0.0.0/24 (256 hosts) was scanned from a Linux system running kernel 4.19.0 on a Xeon E31220 CPU. The timing data was gathered by running `tcpdump` with the `-ttt` option to print inter-packet delta times with microsecond resolution.
+
+| Interval | Bandwidth |
+| microseconds | bits/s |
+| --- | --- |
+| 2000 | 256 Kbit/s |
+| 1000 | 512 Kbit/s |
+| 500 | 1 Mbit/s |
+| 250 | 2 Mbit/s |
+
 ![arp-scan timings](images/arp-scan-timings.svg)
 
 # Using arp-scan for system fingerprinting
