@@ -142,6 +142,8 @@ arp-scan uses the `select()` system call to wait for a specified period or until
 
 The graph below shows the timings of four arp-scan runs with different interval settings. In each case, the network 10.0.0.0/24 (256 hosts) was scanned from a system running Linux kernel 4.19.0 on a Xeon E31220 CPU. The timing data was gathered by running `tcpdump` with the `-ttt` option to print inter-packet delta times with microsecond resolution.
 
+The desired interval is shown by the horizontal lines at 2000, 1000, 500 and 250 microseconds. Arp-scan aims to keep as close to this line as possible and to be symmetric around it (equal amounts above and below the line).
+
 ![arp-scan timings](images/arp-scan-timings.svg)
 
 The relationship between the inter-packet interval and the corresponding bandwith utilisation is given by the following table. The ARP request packets are all 64 bytes long. The default interval is 2000 microseconds if the `--interval` option is not given.
@@ -944,3 +946,34 @@ typedef struct {
    unsigned char live;          /* Set when awaiting response */
 } host_entry;
 </pre>
+
+## Plotting the Timing Graphs
+
+**Just some rough notes for my own use.**
+
+tcpdump save: `tcpdump -w <pcap-savefile> -i <interface> arp and ether src <my-mac-address> and ether dst ff:ff:ff:ff:ff:ff`
+
+tcpdump analyse: `tcpdump -ttt -n -r <pcap-savefile> | sed -e 's/^ 00:00://' -e 's/ ARP, Request .*//' > <datafile>`
+
+edit to remove leading zeros, then use `paste(1)` to combine multiple datafiles into a file with multiple columns.
+
+gnuplot:
+
+```
+set yrange [0:2500]
+set xrange [0:256]
+set border lw 1 lc rgb "#525252"
+set key samplen 1
+set key spacing 0.75
+set encoding utf8
+set key outside
+set key textcolor rgb "#525252"
+set xtics textcolor rgb "#525252"
+set ytics textcolor rgb "#525252"
+set title "arp-scan timing" textcolor rgb "#525252"
+set ylabel "Microseconds" textcolor rgb "#525252"
+set xlabel "Packets" textcolor rgb "#525252"
+set mxtics 2
+set mytics 2
+plot for [col=1:4] 'arp-scan-0x.dat' using 0:col with lines title columnheader, 2000 notitle lt rgb "#525252", 1000 notitle lt rgb "#525252", 500 notitle lt rgb "#525252", 250 notitle lt rgb "#525252"
+```
