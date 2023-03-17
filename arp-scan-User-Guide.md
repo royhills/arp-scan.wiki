@@ -2,7 +2,7 @@
 
 # Introduction to arp-scan
 
-*arp-scan* is a command-line tool for host discovery and fingerprinting.  It sends ARP requests for the specified hosts and displays the responses received. *arp-scan* allows you to:
+*arp-scan* is a command-line tool for IPv4 host discovery and fingerprinting.  It sends ARP requests for the specified hosts and displays the responses received. *arp-scan* allows you to:
 
 * Send ARP packets to any number of destination hosts, using a configurable output bandwidth or packet rate, permitting efficient scanning of large address ranges.
 * Construct the outgoing ARP packet in a flexible way. *arp-scan* gives control of all of the fields in the ARP packet, the fields in the Ethernet frame header and any padding data after the ARP packet.
@@ -105,7 +105,7 @@ Ending arp-scan 1.10.0 16 hosts scanned in 1.833 seconds (8.73 hosts/sec). 11 re
 
 # Output Formats
 
-With the default output format, each responding host is displayed like this:
+The default output format is designed to be readable and informative. Each responding host is displayed like this:
 
 `<IP Address>   <Hardware Address>   <Vendor Details>`
 
@@ -114,7 +114,26 @@ There is always a single blank line between the last responding system and the s
 
 *arp-scan* will never report the scanning host's own IP address, because the testing system won't respond to its own ARP request.
 
-Although *arp-scan* reports the datalink type as `EN10MB`, this does not necessarily mean that it is 10Mbit Ethernet; it could by any type (10Mbit, 100Mbit, 1Gbit or 802.11a/b/g).  `EN10MB` is the name used by libpcap for all types of Ethernet.
+Although *arp-scan* reports the datalink type as `EN10MB`, this does not necessarily mean that it is 10Mbit Ethernet; it could by any type (10Mbit, 100Mbit, 1Gbit or 802.11 wireless).  `EN10MB` is the name used by libpcap for all types of Ethernet.
+
+## Omitting Header and Footer with `--plain`
+
+The `--plain` option omits the header and footer, only displaying one line for each responding host. For example:
+
+```
+$ arp-scan -l --plain
+192.168.1.2    00:50:56:e4:9a:83       VMware, Inc.
+192.168.1.1    00:50:56:c0:00:08       VMware, Inc.
+192.168.1.254  00:50:56:f6:22:db       VMware, Inc.
+```
+
+This is recommended for scripts, pipelines and any other situations where the extraneous output is not desired.
+
+## Custom Output Formats with `--format`
+
+The `--format` (`-F`) option permits flexible custom format options to be specified. For example:
+
+
 
 # Using an interface without an IP address
 
@@ -140,7 +159,7 @@ arp-scan uses the `select()` system call to wait for a specified period or until
 
 `select()` does not provide precise delays for the small intervals arp-scan requires: the interval is rounded up to the system clock granularity, kernel scheduling delays can increase the interval, and receiving a response packet causes it to return early.
 
-The graph below shows the timings of four arp-scan runs with different interval settings. In each case, the network 10.0.0.0/24 (256 hosts) was scanned from a system running Linux kernel 4.19.0 on a Xeon E31220 CPU. The timing data was gathered by running `tcpdump` with the `-ttt` option to print inter-packet delta times with microsecond resolution.
+The graph below shows the timings of four arp-scan runs with different interval settings. In each case, the network 10.0.0.0/24 (256 hosts) was scanned from a Raspberry pi 4B running Linux kernel 5.15.84-v8+. The timing data was gathered by running `tcpdump` with the `-ttt` option to print inter-packet delta times with microsecond resolution.
 
 The desired interval is shown by the horizontal lines at 2000, 1000, 500 and 250 microseconds. Arp-scan aims to keep as close to this line as possible and to be symmetric around it (equal amounts above and below the line).
 
@@ -949,7 +968,7 @@ typedef struct {
 
 ## Plotting the Timing Graphs
 
-**Just some rough notes for my own use.**
+**Rough notes for my own use.**
 
 tcpdump save: `tcpdump -w <pcap-savefile> -i <interface> arp and ether src <my-mac-address> and ether dst ff:ff:ff:ff:ff:ff`
 
@@ -977,3 +996,10 @@ set mxtics 2
 set mytics 2
 plot for [col=1:4] 'arp-scan-0x.dat' using 0:col with lines title columnheader, 2000 notitle lt rgb "#525252", 1000 notitle lt rgb "#525252", 500 notitle lt rgb "#525252", 250 notitle lt rgb "#525252"
 ```
+
+## Misc Notes
+
+**My notes for things to add to this document**
+
+Responses are printed in the order the packets are received, not the order in which they were sent.
+
